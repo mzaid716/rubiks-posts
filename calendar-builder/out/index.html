@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rubiks Social Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a working hub for a social media manager, same shell as the BLG/MRI/IRES calendars
+   IDEA   a Rubik's cube face: four brand colors, one per post type
+   PICTURE the real post covers everywhere: hero strip, calendar days, phone grid
+   COLOUR  indigo sidebar and hero, lavender paper, coral/gold/sky as working colors
+   TYPE    Poppins throughout
+   LAYOUT  sidebar + main on desktop; top bar + bottom tabs on phones */
+:root{color-scheme:light;--ind:#4b4efc;--ind2:#3a3de0;--deep:#3134d4;--deep2:#4346e6;--cor:#f0445a;--gol:#ffc43d;--sky:#38bdf8;--grn:#22b07d;
+ --paper:#fbfbff;--card:#fff;--tint:#efeeff;--line:#ebeaff;--ink:#1d1b4b;--mut:#5a57a3;--mut2:#8e8bb5;--white:#fff;
+ --ig:linear-gradient(45deg,#f9a13a,#e1306c 50%,#8a3ab9);--fb:#1877f2;--li:#0a66c2;
+ --r:16px;--sh:0 1px 2px rgba(30,27,94,.06),0 8px 24px rgba(30,27,94,.08)}
+:root,:root[data-theme]{color-scheme:light}:root.dk,:root.dk[data-theme]{color-scheme:dark}
+:root.dk{--deep:#15133f;--deep2:#221f5c;--paper:#100f2b;--card:#1b1a40;--tint:#27255c;--line:#2f2d66;--ink:#eeedff;--mut:#aeacde;--mut2:#7f7db3}
+:root.dk .card,:root.dk .kpi{box-shadow:none}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--deep2);margin-bottom:10px}
+.mode button{padding:8px;border-radius:9px;color:#e4e3ff;font-weight:600;font-size:13px}
+:root:not(.dk) .mode [data-mode=light],:root.dk .mode [data-mode=dark]{background:#fff;color:var(--ind)}
+.mode2{background:var(--deep2);color:#fff;border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--ind)}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.carousel{--c:var(--ind);--on:#fff}.static{--c:var(--cor);--on:#fff}.reel{--c:var(--gol);--on:#1d1b4b}.story{--c:var(--sky);--on:#0b2540}
+
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--deep);color:#d7d6ff;display:flex;flex-direction:column;padding:24px 16px 16px;overflow:auto}
+.side .logo{width:170px;margin:0 8px 4px}
+.side .sub{font-size:12px;color:#9e9cd8;margin:4px 8px 22px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#c9c8f5;text-decoration:none;font-weight:600;font-size:14.5px}
+.nav a svg{width:19px;height:19px;flex:none}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.on{background:#fff;color:var(--ind);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+:root.dk .nav a.on{background:var(--ind);color:#fff}
+.nav a{color:#e4e3ff}
+.side .mascot{width:120px;margin:auto auto 10px;display:block;animation:hop 3.2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-7px)}}
+.side .now{background:var(--deep2);border-radius:14px;padding:12px 14px;font-size:12.5px;color:#bdbbee}
+.side .now b{display:block;color:#fff;font-size:14px}
+.main{padding:26px clamp(16px,3vw,40px) 80px;max-width:1480px;width:100%}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:clamp(28px,3.2vw,42px);font-weight:800}
+.top p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.mbar,.mnav{display:none}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{padding:8px 14px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--mut);min-height:38px}
+.seg button.on{background:var(--ind);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--deep);white-space:nowrap}
+.chip.sent{background:#dcf7e8;color:#126b3c}.chip.scheduled{background:#fff2cc;color:#7a5600}.chip.error{background:#ffe0e3;color:#b0102a}
+.tag{display:inline-block;background:var(--c);color:var(--on);font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pf{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;color:#fff;flex:none}
+.pf.ig{background:var(--ig)}.pf.fb{background:var(--fb)}.pf.li{background:var(--li)}
+.pf svg{width:14px;height:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;font-weight:600;font-size:13.5px;background:var(--ind);color:#fff;min-height:42px;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:16px;height:16px}.btn:hover{filter:brightness(1.07)}
+.sec{margin:34px 0 14px}.sec h2{font-size:23px;font-weight:800}.sec p{margin:4px 0 0;color:var(--mut)}
+.sp{display:block;aspect-ratio:4/5;background-color:var(--tint);background-repeat:no-repeat}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+ <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="3" y="13" width="7" height="7" rx="2"/><path d="M14 6h7M14 9h5M14 15h7M14 18h5"/></g></symbol>
+ <symbol id="i-reel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 12v5l4-2.5z" fill="currentColor"/></g></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h8"/></g></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
+ <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></g></symbol>
+ <symbol id="i-open" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="i-multi" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h11a3 3 0 0 1 3 3v11a1 1 0 0 1-1 1h-1V6a1 1 0 0 0-1-1H6V4a1 1 0 0 1 1-1zM4 7h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></g></symbol>
+ <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z"/></symbol>
+ <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM3 9h4v12H3zM10 9h4v1.7c.6-1 2-2 4-2 3.5 0 4 2.3 4 5.3V21h-4v-6.3c0-1.5 0-3.4-2-3.4s-2.3 1.6-2.3 3.3V21H10z"/></symbol>
+</svg>
+
+<div class="mbar"><img src="img/logo-dark.png" alt="Rubiks Technology" style="height:26px"><div style="display:flex;gap:6px;align-items:center"><span class="chip" id="mnow" style="background:var(--deep2);color:#e6e5ff"></span><button class="mode2" data-mode="toggle">🌙</button></div></div>
+<div class="app">
+ <aside class="side">
+  <img class="logo" src="img/logo-dark.png" alt="Rubiks Technology">
+  <div class="sub">Social calendar · updates daily from Buffer</div>
+  <nav class="nav" id="nav"></nav>
+  <img class="mascot" src="img/rubikon.png" alt="">
+  <div class="mode" role="group" aria-label="Color mode"><button data-mode="light">☀️ Light</button><button data-mode="dark">🌙 Dark</button></div>
+  <div class="now" id="nowbox"></div>
+ </aside>
+ <main class="main">
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.hcard{background:var(--ind);color:#fff;border-radius:22px;padding:28px;position:relative;overflow:hidden;min-height:340px;display:flex;flex-direction:column}
+.hcard .tiles{position:absolute;right:-30px;top:-30px;display:grid;grid-template-columns:repeat(3,64px);gap:8px;opacity:.13;transform:rotate(12deg)}
+.hcard .tiles i{width:64px;height:64px;border-radius:14px;background:#fff}
+.hcard .rk{position:absolute;right:18px;top:18px;width:120px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.hcard h2{font-size:clamp(28px,3vw,44px);font-weight:800;position:relative;max-width:16ch}
+.hcard h2 em{font-style:normal;color:var(--gol)}
+.hcard p{color:#e0e0ff;position:relative;max-width:46ch}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:22px;position:relative}
+.wd{background:rgba(255,255,255,.12);border-radius:14px;padding:8px;text-align:left;color:#fff;display:flex;flex-direction:column;gap:6px;transition:.15s}
+.wd:hover{background:rgba(255,255,255,.22)}
+.wd.today{background:#fff;color:var(--ind)}
+.wd small{font-size:11px;font-weight:600;opacity:.85;display:block}.wd b{font-size:18px;line-height:1}
+.wd .sp{border-radius:7px}.wd .n{font-size:11px;font-weight:600;opacity:.9}
+@media(max-width:700px){.week{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto}}
+.strip{display:flex;gap:10px;margin-top:auto;position:relative;overflow:hidden;mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.strip button{width:140px;flex:none;border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3);padding:0}
+.next{padding:20px}
+.next h3{font-size:18px;font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.nx{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-align:left;width:100%}
+.nx:first-of-type{border-top:0}
+.nx .sp{width:56px;border-radius:8px}
+.nx b{display:block;font-size:13.5px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nx small{color:var(--mut);font-size:12.5px}
+.nx .pf{width:20px;height:20px;border-radius:6px}.nx .pf svg{width:12px;height:12px}
+.nx .cd{font-size:12px;font-weight:700;color:var(--ind);text-align:right;white-space:nowrap}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px}
+.kpi{padding:16px 18px;text-align:left;transition:.15s}.kpi:hover{transform:translateY(-2px);border-color:var(--c)}
+.kpi b{display:block;font-size:32px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi .bar{height:6px;border-radius:9px;background:var(--tint);margin-top:12px;overflow:hidden}
+.kpi .bar i{display:block;height:100%;background:var(--c,var(--ind));border-radius:9px}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mcard{padding:18px;text-align:left;transition:.2s}
+.mcard:hover{transform:translateY(-2px);border-color:#bdbcf5}
+.mcard h3{font-size:21px;font-weight:800}
+.mcard .rng{color:var(--mut);font-size:13px;margin:2px 0 10px}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0}
+.mini .sp{border-radius:5px}
+.mstat{display:flex;gap:6px;flex-wrap:wrap}
+.rhythm{padding:20px;overflow-x:auto}
+.rh{display:grid;grid-template-columns:170px repeat(4,minmax(130px,1fr));gap:8px;min-width:760px}
+.rh>div{padding:10px 12px;border-radius:12px;font-size:13px}
+.rh .h{font-size:12px;font-weight:600;color:var(--mut);padding:4px 12px}
+.rh .pl{font-weight:700;background:var(--tint)}
+.rh .pl small{display:block;font-weight:500;color:var(--mut)}
+.rh .s{background:color-mix(in srgb,var(--c) 18%,var(--card));font-weight:600}
+.rh .s small{display:block;font-weight:500;color:var(--mut)}
+.rh .e{background:var(--tint);color:var(--mut2)}
+.alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.al{padding:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;text-align:left;border-left:4px solid var(--cor)}
+.al .sp{border-radius:8px}.al b{font-size:13.5px;display:block;line-height:1.3}.al p{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ch{padding:18px 20px}.wide2{grid-column:1/-1}
+.chh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.chh h4{font-size:16px}
+.lnk{font-size:13px;font-weight:600;text-decoration:none}
+.cols{display:flex;align-items:flex-end;gap:4px;height:210px;padding-top:20px;padding-bottom:22px;position:relative;border-bottom:1px solid var(--line)}
+.col{flex:1;min-width:0;display:flex;flex-direction:column-reverse;height:100%;position:relative;justify-content:flex-start}
+.col i{display:block;width:100%;background:var(--c,var(--ind));border-radius:3px 3px 0 0;min-height:0}
+.col i+i{border-radius:0}
+.col small{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--mut);white-space:nowrap}
+.col b{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap}
+.col:hover i{filter:brightness(1.1)}
+.hbars .hb{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:13px;margin-bottom:10px}
+.hbars .tr{height:16px;background:var(--tint);border-radius:6px;overflow:hidden;display:flex}
+.hbars .tr i{display:block;height:100%}
+.hbars .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.hkey{display:flex;gap:12px;font-size:12px;color:var(--mut);margin-top:6px;flex-wrap:wrap}.hkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--k)}
+@media(max-width:800px){.charts{grid-template-columns:minmax(0,1fr)}.cols{height:150px}}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mixc{padding:20px}.mixc h4{font-size:16px;margin-bottom:12px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:2px 10px;align-items:center;font-size:13px;margin-bottom:9px}
+.br .tr{grid-column:1/-1;height:8px;background:var(--tint);border-radius:8px;overflow:hidden}
+.br .tr i{display:block;height:100%;border-radius:8px;background:var(--c,var(--ind))}
+.br .n{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+  <section class="view" id="v-overview">
+   <div class="hero">
+    <div class="hcard">
+     <div class="tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+     <img class="rk" src="img/rubikon.png" alt="">
+     <span class="chip" style="background:rgba(255,255,255,.15);color:#fff;align-self:flex-start;margin-bottom:14px;position:relative">Rubiks Technology · Social media</span>
+     <h2>Every post from <em>Sept 25</em> to <em>Dec 11</em>, in one place.</h2>
+     <p>Open any day or post to see the slides, the captions and when it went out. This week is below.</p>
+     <div class="week" id="week"></div>
+    </div>
+    <div class="card next"><h3><span>Up next</span><span class="chip scheduled" id="nextTag"></span></h3><div id="nextList"></div></div>
+   </div>
+   <div class="kpis" id="kpis"></div>
+   <div class="sec"><h2>At a glance</h2><p>How much went out, when it went out, and when it was scheduled. Hover or tap a bar for the number.</p></div>
+   <div class="charts">
+    <div class="card ch wide2"><div class="chh"><h4>Posts per week</h4><div class="legend"><span class="carousel">Carousel</span><span class="static">Static</span><span class="reel">Reel</span><span class="story">Story</span></div></div><div class="cols" id="chWeek"></div></div>
+    <div class="card ch"><div class="chh"><h4>When posts were added to Buffer</h4><a href="#log" class="lnk">Open log ›</a></div><div class="cols" id="chSched"></div></div>
+    <div class="card ch"><div class="chh"><h4>How far ahead posts were scheduled</h4></div><div id="chLead" class="hbars"></div></div>
+    <div class="card ch"><div class="chh"><h4>Time of day posts go out (PKT)</h4></div><div class="cols" id="chHour"></div></div>
+    <div class="card ch"><div class="chh"><h4>Status by platform</h4></div><div id="chPlat" class="hbars"></div></div>
+   </div>
+   <div class="sec"><h2>By month</h2><p>Click a month to open its calendar.</p></div>
+   <div class="months" id="months"></div>
+   <div class="sec"><h2>Daily rhythm</h2><p>What went out each day in each phase, in Pakistan time (PKT).</p></div>
+   <div class="card rhythm"><div class="rh" id="rhythm"></div></div>
+   <div class="sec"><h2>Posts that failed in Buffer</h2><p>These didn't publish. Click one to see the error.</p></div>
+   <div class="alerts" id="alerts"></div>
+   <div class="sec"><h2>Content mix</h2><p>How the posts split across phases, types and platforms.</p></div>
+   <div class="mix" id="mix"></div>
+  </section>
+
+<style>
+.calhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--mut);flex-wrap:wrap;align-items:center}
+.legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dow{font-size:12px;font-weight:600;color:var(--mut);padding:0 6px 4px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px;min-height:156px;display:flex;flex-direction:column;gap:6px;text-align:left;transition:.15s}
+button.cc:hover{border-color:var(--ind);box-shadow:0 8px 24px rgba(75,78,252,.16);transform:translateY(-2px)}
+.cc.off{background:transparent;border-style:dashed;color:var(--mut2)}.cc.out{visibility:hidden}
+.cc.today{border:2px solid var(--cor)}
+.cc .dn{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
+.cc .dn small{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px}
+.cc.today .dn small{background:var(--cor);color:#fff}.cc.fut .dn small{background:#fff2cc;color:#7a5600}
+.cc .th{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.cc .th .sp{border-radius:5px;border-bottom:3px solid var(--c)}
+.cc .cn{display:flex;gap:3px;flex-wrap:wrap;margin-top:auto}
+.cc .cn .tag{font-size:10.5px;padding:0 7px}.cc .cn em{font-style:normal;font-weight:600}
+.lday{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;padding:10px;margin-bottom:10px;width:100%;text-align:left;align-items:center}
+.lday.today{border:2px solid var(--cor)}
+.lday .db{grid-row:span 2;width:56px;height:60px;border-radius:12px;background:var(--ind);color:#fff;display:grid;place-items:center;text-align:center;line-height:1}
+.lday .db small{font-size:11px;display:block;margin-bottom:2px;opacity:.85}.lday .db b{font-size:22px}
+.lday .lr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.lday .lr .sp{border-radius:6px}
+.lday .cn{display:flex;gap:4px;flex-wrap:wrap}
+.drawer{position:fixed;inset:0;background:rgba(20,18,60,.55);backdrop-filter:blur(4px);z-index:50;display:none}
+.drawer.on{display:block}
+.dpanel{position:absolute;right:0;top:0;bottom:0;width:min(1000px,100%);background:var(--paper);overflow:auto;padding:0 clamp(16px,3vw,32px) 60px;box-shadow:-20px 0 60px rgba(0,0,0,.25);animation:slide .25s ease}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--paper);padding:18px 0 12px;z-index:2}
+.dtop h2{font-size:26px;font-weight:800}
+.dtop .nb{display:flex;gap:6px}
+.xbtn{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.xbtn svg{width:18px;height:18px}.xbtn:disabled{opacity:.35;cursor:default}
+</style>
+  <section class="view" id="v-calendar">
+   <div class="top"><div><h1>Calendar</h1><p>Each day shows its feed covers and how many of each post type went out. Click a day to see every post in full.</p></div></div>
+   <div class="calhead"><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="calTabs"></div><div class="seg" id="cvTabs"><button data-cv="month">Month</button><button data-cv="list">List</button></div><button class="btn" id="goToday">Today</button></div>
+    <div class="legend"><span class="carousel">Carousel</span><span class="static">Static</span><span class="reel">Reel</span><span class="story">Story</span></div></div>
+   <div class="cal" id="cal"></div>
+   <div id="clist"></div>
+  </section>
+
+<style>
+.gridwrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:28px;align-items:start}
+.phone{background:#0b0b0d;border-radius:52px;padding:13px;box-shadow:0 30px 80px rgba(30,27,94,.3),inset 0 0 0 2px #2b2f37;position:sticky;top:20px}
+.screen{background:#fff;border-radius:40px;overflow:hidden;height:min(800px,calc(100vh - 70px));display:flex;flex-direction:column;color:#000;font-family:-apple-system,'SF Pro Text',Poppins,sans-serif}
+.sbar{display:flex;justify-content:space-between;padding:14px 26px 6px;font-weight:600;font-size:14px}
+.ighead{padding:4px 16px 10px}
+.ighead .un{font-weight:700;font-size:17px;margin-bottom:12px}
+.igp{display:grid;grid-template-columns:82px 1fr;gap:16px;align-items:center}
+.igp .av{width:82px;height:82px;border-radius:50%;padding:3px;background:var(--ig)}
+.igp .av div{width:100%;height:100%;border-radius:50%;border:3px solid #fff;background:var(--ind);display:grid;place-items:center}
+.igp .av img{width:70%}
+.igst{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12.5px}
+.igst b{display:block;font-size:16px}
+.igbio{font-size:13px;line-height:1.4;margin-top:10px}
+.igbio a{color:#00376b;text-decoration:none;font-weight:600}
+.igbtn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.igbtn span{background:#efefef;border-radius:8px;text-align:center;font-weight:600;font-size:13px;padding:7px}
+.iggrid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;gap:2px;border-top:1px solid #dbdbdb;padding-top:2px;scrollbar-width:none}
+.iggrid::-webkit-scrollbar{display:none}
+.gt{position:relative;overflow:hidden;padding:0;display:block;width:100%}
+.gt .sp{aspect-ratio:3/4;transition:filter .15s}.gt:hover .sp{filter:brightness(.85)}
+.gt svg{position:absolute;top:6px;right:6px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.gctl{display:flex;flex-direction:column;gap:18px}
+.scrub{padding:20px}
+.scrub h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.scrub input[type=range]{width:100%;accent-color:var(--ind);height:32px}
+.sv{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sv b{font-size:21px;font-weight:800}
+.plan{padding:20px}
+.prow{display:grid;grid-template-columns:92px repeat(3,minmax(0,104px));gap:6px;align-items:center;margin-bottom:6px}
+.prow .pl{font-size:12px;line-height:1.25}.prow .pl b{display:block;font-size:14px}.prow .pl span{color:var(--mut)}
+.prow .gt{border-radius:6px}
+.planscroll{max-height:620px;overflow:auto;padding-right:6px}
+</style>
+  <section class="view" id="v-grid">
+   <div class="top"><div><h1>Instagram grid</h1><p>How the profile looked on any day. Drag the slider back in time; posts after that day disappear, like the real profile.</p></div></div>
+   <div class="gridwrap">
+    <div class="phone"><div class="screen">
+     <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+     <div class="ighead">
+      <div class="un">rubikstechnology</div>
+      <div class="igp"><div class="av"><div><img src="img/rubikon.png" alt=""></div></div>
+       <div class="igst"><div><b id="igCount">0</b>posts</div><div><b>—</b>followers</div><div><b>—</b>following</div></div></div>
+      <div class="igbio"><b>Rubiks Technology</b><br>Marketing for law firms: more signed cases, less chaos.<br>Book a FREE Strategy Call<br><a>rubikstechnology.com</a></div>
+      <div class="igbtn"><span>Follow</span><span>Message</span></div>
+     </div>
+     <div class="iggrid" id="iggrid"></div>
+    </div></div>
+    <div class="gctl">
+     <div class="card scrub">
+      <h3>Show the grid as of</h3>
+      <div class="sv"><b id="scrubLbl"></b><div style="display:flex;gap:6px"><button class="btn ghost" id="scrubToday">Today</button><button class="btn ghost" id="scrubEnd">Dec 11</button></div></div>
+      <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Grid date">
+      <span style="color:var(--mut);font-size:13px">Tip: use the ← → keys to move between slides and posts. Instagram shows 3:4 crops on the profile. Click any tile to open the post.</span>
+     </div>
+     <div class="card plan">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><div><h3 style="font-size:19px;font-weight:800">Day by day</h3><p style="margin:2px 0 0;color:var(--mut);font-size:13px">Each day's Instagram feed posts, newest on top.</p></div><div class="seg" id="planM"></div></div>
+      <div class="planscroll" id="plan"></div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+<style>
+.filters{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:10px}
+.filters select,.filters input{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:500 16px Poppins,sans-serif;background:var(--card);color:var(--ink)}
+.filters input{flex:1 1 220px}
+.count{font-size:13px;color:var(--mut);margin-left:auto}
+.dayh{display:flex;align-items:center;gap:16px;margin:28px 0 12px}
+.dayh .db{width:60px;height:64px;border-radius:14px;background:var(--ind);color:#fff;display:grid;place-items:center;text-align:center;line-height:1;flex:none}
+.dayh .db small{font-size:11px;font-weight:600;color:#d9d9ff;display:block;margin-bottom:3px}
+.dayh .db b{font-size:25px;font-weight:800}
+.dayh h3{font-size:20px;font-weight:800}
+.dayh p{margin:4px 0 0;display:flex;gap:6px;flex-wrap:wrap}
+.pc{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;padding:18px;margin-bottom:14px;border-left:5px solid var(--c)}
+.media .cover{position:relative;border-radius:12px;overflow:hidden;padding:0;display:block;width:100%}
+.media .cover .sp{cursor:zoom-in}
+.media .cover .cnt{position:absolute;top:10px;right:10px;background:rgba(20,18,60,.75);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:4px}
+.thumbs button{flex:0 0 46px;padding:0;border-radius:6px;overflow:hidden;border:2px solid transparent}
+.thumbs button.on{border-color:var(--ind)}
+.pmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tm{font-size:13px;font-weight:700;background:var(--deep);color:#fff;padding:4px 10px;border-radius:8px}
+.pc h4{font-size:20px;font-weight:800;margin:12px 0 10px;line-height:1.2}
+.caps{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.ctabs{display:flex;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.ctabs button{padding:10px 14px;font-weight:600;font-size:13.5px;color:var(--mut);display:flex;gap:8px;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+.ctabs button .pf{width:20px;height:20px;border-radius:6px}
+.ctabs button.on{color:var(--ink);border-bottom-color:var(--ind)}
+.cpane{display:none;padding:14px}.cpane.on{display:block}
+.cpane pre{white-space:pre-wrap;font:14px/1.55 Poppins,sans-serif;margin:0;max-height:230px;overflow:auto}
+.cpane pre .ht{color:var(--ind);font-weight:600}
+.cfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;padding:10px 14px;margin:-4px 0 14px 34px;border-left:4px solid var(--sky)}.srow button{padding:0;border-radius:8px;overflow:hidden}.srow b{display:block;font-size:14px;line-height:1.3;margin:6px 0 2px}.srow small{color:var(--mut);font-size:12.5px}
+@media(max-width:700px){.srow{margin-left:0}}
+.err{background:#fff0f2;border:1px solid #ffc6cf;color:#8f0f24;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+mark{background:var(--gol);color:#1d1b4b;border-radius:3px;padding:0 2px}
+.more{display:block;margin:16px auto}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+</style>
+  <section class="view" id="v-posts">
+   <div class="top"><div><h1>All posts</h1><p>Every post grouped by day, with its slides and the caption for each platform, ready to copy.</p></div></div>
+   <div class="filters">
+    <select id="fM" aria-label="Month"><option value="">All months</option><option value="2026-09">September</option><option value="2026-10">October</option><option value="2026-11">November</option><option value="2026-12">December</option></select>
+    <select id="fP" aria-label="Platform"><option value="">All platforms</option><option value="ig">Instagram</option><option value="fb">Facebook</option><option value="li">LinkedIn</option></select>
+    <select id="fK" aria-label="Type"><option value="">All types</option><option value="carousel">Carousels</option><option value="static">Statics</option><option value="reel">Reels</option><option value="story">Stories</option></select>
+    <select id="fS" aria-label="Status"><option value="">Any status</option><option value="sent">Posted</option><option value="scheduled">Scheduled</option><option value="error">Failed</option></select>
+    <input id="fQ" type="search" placeholder="Search titles and captions">
+    <span class="count" id="fCount"></span>
+   </div>
+   <div id="plist"></div>
+   <button class="btn ghost more" id="pmore">Show more days</button>
+  </section>
+
+<style>
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.rc{text-align:left;padding:0;overflow:hidden;transition:.2s}
+.rc:hover{transform:translateY(-3px);border-color:var(--ind)}
+.rc .rimg{display:block;width:100%!important;background-color:var(--tint)}
+.rc .pl{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.rc .pl svg{width:16px;height:16px;color:var(--ind)}
+.rc .pf{color:#fff}.rc .ri{padding:10px 12px}.rc b{display:block;line-height:1.3;font-size:14px}.rc span{font-size:12px;color:var(--mut)}
+.rpf{display:flex;gap:4px;margin-top:6px}.rpf{align-items:center}.rpf .pf{width:22px;height:22px;border-radius:6px}.rpf .pf svg{width:13px;height:13px;display:block}
+</style>
+  <section class="view" id="v-reels">
+   <div class="top"><div><h1>Reels</h1><p id="rsub">Every reel with its cover, where it went out and when. Click one for the caption and the video.</p></div><div class="seg" id="rTabs"></div></div>
+   <div class="rg" id="rg"></div>
+  </section>
+
+<style>
+.lg{padding:18px 20px;margin-bottom:14px}
+.lgh{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left}
+.lgh .db{width:64px;height:68px;border-radius:14px;background:var(--ind);color:#fff;display:grid;place-items:center;text-align:center;line-height:1}
+.lgh .db small{font-size:11px;display:block;margin-bottom:3px;opacity:.85}.lgh .db b{font-size:25px}
+.lgh h3{font-size:18px;font-weight:800}.lgh p{margin:4px 0 0;color:var(--mut);font-size:13.5px}
+.lgh .big{font-size:28px;font-weight:800;text-align:right;line-height:1}.lgh .big small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.lgt{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.lgb{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.lg.open .lgb{display:block}
+.lr2{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);width:100%;text-align:left;font-size:13.5px}
+.lr2 .sp{border-radius:5px}.lr2 b{display:block;font-weight:600;line-height:1.3}.lr2 small{color:var(--mut);font-size:12px}
+.lr2 .w{text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+</style>
+  <section class="view" id="v-log">
+   <div class="top"><div><h1>Scheduling log</h1><p>When each batch was added to Buffer, what it covered, and every post that was later moved or removed. Times are Pakistan time (PKT).</p></div><div class="seg" id="lgTabs"></div></div>
+   <div class="card lg" id="lgChanges"></div>
+   <div id="lglist"></div>
+  </section>
+
+<style>
+.pb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pbc{padding:22px}.pbc h3{font-size:19px;font-weight:800;margin-bottom:10px}
+.pbc ul{margin:0;padding-left:18px}.pbc li{margin:5px 0}
+.wide{grid-column:1/-1}
+.sws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.sw i{display:block;height:60px}.sw div{padding:8px 10px;font-size:12.5px}.sw b{display:block;font-size:13px}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+table.t th{text-align:left;font-size:12px;font-weight:600;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t td{padding:10px;border-bottom:1px solid #eeedf9;vertical-align:top}table.t td:first-child{white-space:nowrap;font-weight:600}
+.scroll{overflow-x:auto}
+</style>
+  <section class="view" id="v-playbook">
+   <div class="top"><div><h1>Playbook</h1><p>The rules behind every post: brand, captions, timing and how things are set up in Buffer.</p></div></div>
+   <div class="pb">
+    <div class="card pbc wide"><h3>Brand colors</h3><div class="sws">
+     <div class="sw"><i style="background:#4b4efc"></i><div><b>Indigo</b>#4B4EFC · carousels</div></div>
+     <div class="sw"><i style="background:#f0445a"></i><div><b>Coral</b>#F0445A · statics</div></div>
+     <div class="sw"><i style="background:#ffc43d"></i><div><b>Gold</b>#FFC43D · reels</div></div>
+     <div class="sw"><i style="background:#38bdf8"></i><div><b>Sky</b>#38BDF8 · stories</div></div></div>
+     <p style="margin:12px 0 0;color:var(--mut);font-size:13.5px">Font: Poppins. Pastel, clean, modern. Feed posts 1080×1350; stories and reels 1080×1920. One strong scene per post, no phone mockups, nothing that looks templated.</p></div>
+    <div class="card pbc"><h3>Posting times (PKT)</h3><ul>
+     <li><b>Sept 25 – Oct 31:</b> 1 carousel + 2 statics a day at 8:00 PM, 10:00 PM and 11:45 PM, each with an Instagram and Facebook story.</li>
+     <li><b>Nov 12 – Dec 11:</b> reel 9:00 PM · carousel 11:00 PM · static 1:00 AM the next day. Stories go out with their post.</li>
+     <li><b>Reels 23–37 (Dec 3–10):</b> 2 a day at 9:00 PM and 11:00 PM. Instagram runs a day ahead of Facebook and LinkedIn.</li>
+     <li>Stories go on Instagram and Facebook only, never LinkedIn.</li></ul></div>
+    <div class="card pbc"><h3>How each post is set up in Buffer</h3><ul>
+     <li>Account seo@rubikstechnology.com, organization “My Organization”, timezone Asia/Karachi.</li>
+     <li>Custom scheduled time, publishes automatically.</li>
+     <li><b>Instagram carousel/static:</b> post, share to feed on, alt text on every image.</li>
+     <li><b>Stories:</b> no caption.</li>
+     <li><b>Reels:</b> Instagram reel (share to feed on), Facebook reel, LinkedIn video. Cover built into the first frame.</li>
+     <li><b>LinkedIn carousel:</b> a PDF with a title and the cover as its thumbnail.</li>
+     <li>Images and videos are hosted on GitHub (mzaid716/rubiks-posts).</li></ul></div>
+    <div class="card pbc"><h3>Caption rules</h3><ul>
+     <li>Short broken lines that sound like a person. American English. Never post pricing.</li>
+     <li><b>Instagram:</b> “Book a FREE Strategy Call: link in bio” / “Or just send us a DM”. No email on Instagram (Buffer turns it into an @mention).</li>
+     <li><b>Facebook and LinkedIn:</b> “Book a FREE Strategy Call: rubikstechnology.com”.</li>
+     <li>Reels: short story, one service line, CTA, 5 hashtags.</li>
+     <li>Write “No. 1”, never “#1”. Holiday posts: no CTA, only #RubiksTechnology.</li></ul></div>
+    <div class="card pbc"><h3>Content direction</h3><ul>
+     <li>Audience: US law firm owners, managing partners and office managers.</li>
+     <li>Solve law-firm problems: research, case files, debate takes, lawyer-life humor.</li>
+     <li>70% universal topics (speed, intake, AI search, reviews, websites), 30% practice-area spotlights.</li>
+     <li>Never name sources or other agencies; say “in a national survey”. Check every number.</li>
+     <li><b>Rubikon</b> (with a K): images only from ChatGPT, never redrawn. Humor posts, reels and holidays; never serious data posts.</li></ul></div>
+    <div class="card pbc wide"><h3>What we've learned so far (Sept 20 – Nov 10)</h3><div class="scroll"><table class="t"><thead><tr><th>Finding</th><th>What it means</th></tr></thead><tbody>
+     <tr><td>645 posts and stories</td><td>Brought 6 comments, 10 shares, 0 saves and 8 clicks. Posting more did not raise reach.</td></tr>
+     <tr><td>Reels</td><td>Moved reach (about 61 per post the week of Nov 1). Best tests: “Who replies first?” (135 views) and “Same call, two endings” (124).</td></tr>
+     <tr><td>7 s watch time</td><td>Average on Instagram, so the first 1–2 seconds of a reel matter most.</td></tr>
+     <tr><td>LinkedIn</td><td>The only channel that grew on statics (followers 61 → 71).</td></tr>
+    </tbody></table></div></div>
+   </div>
+  </section>
+ </main>
+</div>
+<nav class="mnav" id="mnav"></nav>
+
+<style>
+.vw{position:fixed;inset:0;z-index:60;background:rgba(12,10,40,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.vw.on{display:flex}
+.vbox{display:grid;grid-template-columns:minmax(0,560px) 400px;background:var(--card);border-radius:18px;overflow:hidden;max-height:calc(100vh - 40px);width:min(960px,100%);box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.vmedia{position:relative;background:#111;display:flex;align-items:center;min-height:300px}
+.vtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;scrollbar-width:none}
+.vtrack::-webkit-scrollbar{display:none}
+.vs{flex:0 0 100%;display:grid;place-items:center;scroll-snap-align:center}
+.vs i{display:block;background-repeat:no-repeat;max-height:calc(100vh - 40px)}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.vnav svg{width:16px;height:16px;color:#000}.vnav.p{left:12px}.vnav.n{right:12px}
+.dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5)}.dots i.on{background:var(--gol)}
+.vside{display:flex;flex-direction:column;min-height:0}
+.vtop{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);gap:10px}
+.vtop .av{width:36px;height:36px;border-radius:50%;background:var(--ind);display:grid;place-items:center;flex:none}.vtop .av img{width:26px}
+.vtop b{font-size:14px;display:block}.vtop small{color:#737373;font-size:12px}
+.vside{color:var(--ink)}.vtitle{padding:10px 14px 0;font-weight:700;font-size:15px;line-height:1.3}
+.vplat{display:flex;gap:4px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.vplat button{padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--mut);display:flex;gap:6px;align-items:center}
+.vplat button .pf{width:18px;height:18px;border-radius:5px}.vplat button .pf svg{width:11px;height:11px}
+.vplat button.on{background:var(--tint);color:var(--ink)}
+.vinfo{padding:10px 14px;font-size:12.5px;color:var(--mut);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.vcap{padding:14px;overflow:auto;flex:1;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.vcap .ht{color:var(--ind)}
+.vfoot{border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.vclose,.vpn{position:fixed;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;z-index:61}
+.vclose{top:16px;right:16px}.vpn{top:50%}.vpn.p{left:16px}.vpn.n{right:16px}
+.vclose svg,.vpn svg{width:20px;height:20px}
+@media(max-width:1180px){.gridwrap{grid-template-columns:minmax(0,1fr)}.phone{position:static;max-width:400px;margin:0 auto}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.mix,.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){
+ .app{grid-template-columns:minmax(0,1fr)}.side{display:none}
+ .mbar{display:flex;position:sticky;top:0;z-index:20;background:var(--deep);padding:12px 16px;align-items:center;justify-content:space-between}
+ .mnav{display:grid;position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--deep);grid-template-columns:repeat(7,1fr);padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
+ .mnav a{color:#b9b8ec;text-decoration:none;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border-radius:10px}
+ .mnav a svg{width:20px;height:20px}.mnav a.on{color:#fff;background:rgba(255,255,255,.1)}
+ .main{padding-bottom:110px}
+ .hero,.pb{grid-template-columns:minmax(0,1fr)}
+ .pc{grid-template-columns:minmax(0,1fr)}.media{max-width:420px}
+ .vbox{grid-template-columns:minmax(0,1fr);overflow:auto}.vpn{display:none}
+ .filters{top:58px}.hcard .rk{width:84px}
+}
+@media(max-width:700px){
+ .calhead .seg button{padding:8px 10px}
+ .cal{gap:4px}.cc{min-height:0;padding:5px;border-radius:10px;gap:3px}.cc .dn{font-size:13px}.cc .dn small{display:none}
+ .cc .th{grid-template-columns:1fr}.cc .th span:nth-child(n+2){display:none}.cc .cn .tag{font-size:10px;padding:0 6px}.cc .cn em{display:none}.dow{font-size:10px;padding:0 2px}
+ .filters{position:static;display:grid;grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.count{grid-column:1/-1;margin:0}
+ .kpis,.months,.mix,.sws{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:26px}
+ .prow{grid-template-columns:64px repeat(3,minmax(0,1fr))}
+}
+</style>
+<div class="drawer" id="drawer"><div class="dpanel" id="dpanel"></div></div>
+<div class="vw" id="vw">
+ <button class="vclose" id="vclose" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+ <button class="vpn p" id="vprev" aria-label="Previous post"><svg><use href="#i-l"/></svg></button>
+ <button class="vpn n" id="vnext" aria-label="Next post"><svg><use href="#i-r"/></svg></button>
+ <div class="vbox" id="vbox"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KN={carousel:'Carousel',static:'Static',reel:'Reel',story:'Story'},KP={carousel:'Carousels',static:'Statics',reel:'Reels',story:'Stories'};
+const PN={ig:'Instagram',fb:'Facebook',li:'LinkedIn'},SN={sent:'Posted',scheduled:'Scheduled',error:'Failed'};
+const MN={'2026-09':'September','2026-10':'October','2026-11':'November','2026-12':'December'},MS=Object.keys(MN);
+const NAV=[['overview','Overview','home'],['calendar','Calendar','cal'],['grid','Instagram grid','grid'],['posts','All posts','list'],['reels','Reels','reel'],['log','Scheduling log','clock'],['playbook','Playbook','book']];
+let P=[],ROWS={},META={};
+const setMode=dk=>{document.documentElement.classList.toggle('dk',dk);$$('.mode2').forEach(e=>e.textContent=dk?'☀️':'🌙');try{localStorage.setItem('rk-mode',dk?'dark':'light')}catch(_){}};
+try{setMode(localStorage.getItem('rk-mode')==='dark')}catch(_){}
+const PK=g=>['ig','fb','li'].filter(k=>g.p[k]);
+const ic=n=>`<svg><use href="#i-${n}"/></svg>`;
+const pfi=k=>`<span class="pf ${k}">${ic(k)}</span>`;
+const sp=g=>{const m=g.d.slice(0,7),r=ROWS[m],c=g.si%12,ro=Math.floor(g.si/12);return `<i class="sp" style="background-image:url(s/${m}.jpg);background-size:1200% auto;background-position:${c/11*100}% ${r>1?ro/(r-1)*100:0}%"></i>`;};
+let AW=3600,AH=4096;
+const slide=(g,j,maxH)=>{const[a,x,y,w,h]=g.sl[j],r=(w/h).toFixed(4);return `<i style="aspect-ratio:${r};width:min(100%,calc(${maxH}*${r}));background-image:url(a/${a}.jpg);background-size:${AW/w*100}% ${AH/h*100}%;background-position:${AW>w?x/(AW-w)*100:0}% ${AH>h?y/(AH-h)*100:0}%;background-repeat:no-repeat"></i>`;};
+const fmtD=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',o||{weekday:'short',month:'short',day:'numeric'});
+const fmtT=t=>{let[h,m]=t.split(':').map(Number);const a=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+a;};
+const stOf=g=>{const s=Object.values(g.p).map(v=>v.st);return s.includes('error')?'error':s.includes('scheduled')?'scheduled':'sent';};
+let Q='';const hl=t=>{const e=esc(t);if(!Q)return e;const q=esc(Q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp('('+q+')','gi'),'<mark>$1</mark>');};
+const caption=t=>String(t).split(/(#\w+)/).map((s,i)=>i%2?'<span class="ht">'+hl(s)+'</span>':hl(s)).join('');
+const tag=g=>`<span class="tag ${g.k}">${KN[g.k]}${g.n>1?' · '+g.n:''}</span>`;
+const nw=new Date(),today=`${nw.getFullYear()}-${String(nw.getMonth()+1).padStart(2,'0')}-${String(nw.getDate()).padStart(2,'0')}`;
+const nowStamp=`${today} ${String(nw.getHours()).padStart(2,'0')}:${String(nw.getMinutes()).padStart(2,'0')}`;
+const isFeed=g=>g.k!=='story';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600);}
+function copy(t){navigator.clipboard.writeText(t).then(()=>toast('Caption copied'),()=>toast('Select the text to copy'));}
+
+function nav(){const h=NAV.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}<span>${l}</span></a>`).join('');$('#nav').innerHTML=h;$('#mnav').innerHTML=NAV.map(([k,l,i])=>`<a href="#${k}" data-v="${k}">${ic(i)}<span>${({overview:'Home',calendar:'Calendar',grid:'Grid',posts:'Posts',reels:'Reels',log:'Log',playbook:'Rules'})[k]}</span></a>`).join('');
+  const left=P.filter(g=>g.d+' '+g.t>nowStamp).reduce((a,g)=>a+Object.keys(g.p).length,0);
+  $('#nowbox').innerHTML=`<b>${fmtD(today,{weekday:'long',month:'short',day:'numeric'})}</b>${left} posts still scheduled in Buffer${META.updated?`<br><span style="opacity:.8">Synced with Buffer ${fmtD(META.updated.slice(0,10),{month:'short',day:'numeric'})}, ${fmtT(META.updated.slice(11))}</span>`:''}`;$('#mnow').textContent=left+' scheduled';}
+
+function overview(){
+  const t0=new Date(today+'T12:00:00');t0.setDate(t0.getDate()-t0.getDay());
+  $('#week').innerHTML=Array.from({length:7},(_,i)=>{const x=new Date(t0);x.setDate(t0.getDate()+i);const ds=`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`,it=P.filter(g=>g.d===ds),f=it.filter(isFeed);
+    return `<button class="wd ${ds===today?'today':''}" ${it.length?`data-day="${ds}"`:'disabled'}><span><small>${fmtD(ds,{weekday:'short'})}</small><b>${x.getDate()}</b></span>${f.length?f.slice(0,2).map(sp).join(''):'<i class="sp" style="background:rgba(255,255,255,.08)"></i>'}<span class="n">${it.length?it.reduce((a,g)=>a+PK(g).length,0)+' posts':'No posts'}</span></button>`;}).join('');
+  const UP=[];P.filter(g=>g.d+' '+g.t>nowStamp&&isFeed(g)).forEach(g=>{const o=UP.find(u=>u.g.title===g.title);if(o){PK(g).forEach(k=>o.pl.add(k));}else UP.push({g,pl:new Set(PK(g))});});const up=UP.slice(0,5);
+  $('#nextTag').textContent=up.length?'from '+fmtD(up[0].g.d):'all done';
+  $('#nextList').innerHTML=up.map(({g,pl})=>`<button class="nx" data-open="${g.id}">${sp(g)}<div><b>${esc(g.title)}</b><small style="display:flex;gap:4px;align-items:center;margin-top:3px">${tag(g)} ${['ig','fb','li'].filter(k=>pl.has(k)).map(pfi).join('')}</small></div><div class="cd">${fmtD(g.d,{month:'short',day:'numeric'})}<br>${fmtT(g.t)}</div></button>`).join('')||'<p style="color:var(--mut)">Nothing left in Buffer after today.</p>';
+  const tot=P.reduce((a,g)=>a+Object.keys(g.p).length,0),cnt=st=>P.reduce((a,g)=>a+Object.values(g.p).filter(v=>v.st===st).length,0);
+  const k=[[tot,'posts on 3 platforms','var(--ind)',1,''],[cnt('sent'),'posted','var(--grn)',cnt('sent')/tot,'fS=sent'],[cnt('scheduled'),'still scheduled','var(--gol)',cnt('scheduled')/tot,'fS=scheduled'],[P.filter(g=>g.k==='reel').length,'reel posts','var(--gol)',P.filter(g=>g.k==='reel').length/P.length,'fK=reel'],[cnt('error'),'failed in Buffer','var(--cor)',cnt('error')/tot,'fS=error']];
+  $('#kpis').innerHTML=k.map(([n,l,c,f,q])=>`<button class="card kpi" style="--c:${c}" data-go="${q}"><b>${n.toLocaleString()}</b><span>${l} ›</span><div class="bar"><i style="width:${Math.max(3,f*100)}%"></i></div></button>`).join('');
+  $('#months').innerHTML=MS.map(m=>{const it=P.filter(g=>g.d.startsWith(m)),f=it.filter(isFeed),n=it.reduce((a,g)=>a+Object.keys(g.p).length,0),ds=[...new Set(it.map(g=>g.d))].sort();
+    return `<button class="card mcard" data-month="${m}"><h3>${MN[m]}</h3><div class="rng">${fmtD(ds[0],{month:'short',day:'numeric'})} – ${fmtD(ds[ds.length-1],{month:'short',day:'numeric'})} · ${n} posts</div><div class="mini">${f.slice(0,12).map(sp).join('')}</div><div class="mstat">${Object.keys(KN).map(t=>{const c=it.filter(g=>g.k===t).length;return c?`<span class="tag ${t}">${c} ${KP[t].toLowerCase()}</span>`:''}).join('')}</div></button>`;}).join('');
+  const R=[['Sept 25 – Oct 31','FAQ answer bank',['','Carousel 8:00 PM','Static 10:00 PM','Static 11:45 PM'],['','Story with each','IG + FB','IG + FB']],
+    ['Oct 31 – Nov 11','Reel tests',['Reel tests, varied times','','',''],['clay, isometric, flat 2D','','','']],
+    ['Nov 12 – Dec 11','30-day plan',['Reel 9:00 PM','Carousel 11:00 PM','Static 1:00 AM','Story with each'],['IG, FB, LinkedIn','IG, FB, LinkedIn','next day','IG + FB']],
+    ['Dec 3 – Dec 10','Reels 23–37',['Reel 9:00 PM','Reel 11:00 PM','',''],['IG a day ahead','FB + LinkedIn','','']]];
+  const cls=['reel','carousel','static','story'];
+  $('#rhythm').innerHTML='<div class="h">Phase</div>'+['Slot 1','Slot 2','Slot 3','Slot 4'].map(s=>`<div class="h">${s}</div>`).join('')+R.map(([a,b,s,sub],ri)=>`<div class="pl">${a}<small>${b}</small></div>`+s.map((x,i)=>{const c=ri===0?['story','carousel','static','static'][i]:ri===2?cls[i]:'reel';return x?`<div class="s ${c}">${x}<small>${sub[i]}</small></div>`:'<div class="e">—</div>';}).join('')).join('');
+  const e=[];P.forEach(g=>Object.entries(g.p).forEach(([k,v])=>{if(v.st==='error')e.push([g,k,v]);}));
+  $('#alerts').innerHTML=e.map(([g,k,v])=>`<button class="card al" data-open="${g.id}" data-plat="${k}">${sp(g)}<div><b>${fmtD(g.d)} · ${PN[k]} ${KN[g.k].toLowerCase()}</b><p>${esc(v.err)}</p></div></button>`).join('');
+  charts();
+  const bars=(rows,max)=>rows.map(([l,n,c])=>`<div class="br ${c||''}"><span>${l}</span><span class="n">${n}</span><div class="tr"><i style="width:${n/max*100}%"></i></div></div>`).join('');
+  const ph={};P.forEach(g=>ph[g.ph]=(ph[g.ph]||0)+Object.keys(g.p).length);
+  const ty={};P.forEach(g=>ty[g.k]=(ty[g.k]||0)+Object.keys(g.p).length);
+  const pl={};P.forEach(g=>Object.keys(g.p).forEach(k=>pl[k]=(pl[k]||0)+1));
+  $('#mix').innerHTML=`<div class="card mixc"><h4>By phase</h4>${bars(Object.entries(ph),Math.max(...Object.values(ph)))}</div><div class="card mixc"><h4>By type</h4>${bars(Object.keys(KN).map(k=>[KP[k],ty[k],k]),Math.max(...Object.values(ty)))}</div><div class="card mixc"><h4>By platform</h4>${bars(Object.keys(PN).map(k=>[PN[k],pl[k]]),Math.max(...Object.values(pl)))}</div>`;
+}
+
+function charts(){
+  const wk=d=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()-x.getDay());return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
+  const W={};P.forEach(g=>{const w=wk(g.d);W[w]=W[w]||{carousel:0,static:0,reel:0,story:0};W[w][g.k]+=PK(g).length;});
+  const ws=Object.keys(W).sort(),mx=Math.max(...ws.map(w=>Object.values(W[w]).reduce((a,b)=>a+b,0)));
+  $('#chWeek').innerHTML=ws.map((w,i)=>{const t=Object.values(W[w]).reduce((a,b)=>a+b,0);return `<div class="col" title="Week of ${fmtD(w,{month:'short',day:'numeric'})}: ${t} posts (${Object.keys(KN).map(k=>W[w][k]+' '+KP[k].toLowerCase()).join(', ')})">${Object.keys(KN).map(k=>`<i class="${k}" style="height:${W[w][k]/mx*100}%"></i>`).join('')}<b style="bottom:calc(${t/mx*100}% + 2px)">${t}</b><small>${i%2&&ws.length>8?'':fmtD(w,{month:'short',day:'numeric'})}</small></div>`;}).join('');
+  const S={};P.forEach(g=>PK(g).forEach(k=>{const c=g.p[k].cr;if(c){const d=c.slice(0,10);S[d]=(S[d]||0)+1;}}));
+  const sd=Object.keys(S).sort(),sm=Math.max(...Object.values(S));
+  const ev=Math.ceil(sd.length/6);$('#chSched').innerHTML=sd.map((d,i)=>`<a class="col" href="#log" data-logday="${d}" title="${fmtD(d)}: ${S[d]} posts added to Buffer" style="text-decoration:none;color:inherit"><i style="height:${S[d]/sm*100}%;--c:var(--ind)"></i>${S[d]>=sm*.15?`<b style="bottom:calc(${S[d]/sm*100}% + 2px)">${S[d]}</b>`:''}<small>${i%ev===0?fmtD(d,{month:'short',day:'numeric'}):''}</small></a>`).join('');
+  const B=[['Same day',0,0],['1–3 days',1,3],['4–7 days',4,7],['8–14 days',8,14],['15–30 days',15,30],['Over 30 days',31,999]],L=B.map(()=>0);
+  P.forEach(g=>PK(g).forEach(k=>{const c=g.p[k].cr;if(!c)return;const dd=Math.round((new Date(g.d+'T12:00')-new Date(c.slice(0,10)+'T12:00'))/864e5);const i=B.findIndex(b=>dd>=b[1]&&dd<=b[2]);if(i>=0)L[i]++;}));
+  const lm=Math.max(...L);$('#chLead').innerHTML=B.map((b,i)=>`<div class="hb"><span>${b[0]}</span><div class="tr"><i style="width:${L[i]/lm*100}%;background:var(--ind)"></i></div><span class="n">${L[i]}</span></div>`).join('')+'<div class="hkey" style="margin-top:0">Days between scheduling a post in Buffer and the day it went out.</div>';
+  const H=Array(24).fill(0);P.forEach(g=>H[+g.t.slice(0,2)]+=PK(g).length);const hm=Math.max(...H);
+  $('#chHour').innerHTML=H.map((n,i)=>`<div class="col" title="${(i%12||12)+(i<12?' AM':' PM')}: ${n} posts"><i style="height:${n/hm*100}%;--c:var(--cor)"></i>${n>=hm*.2?`<b style="bottom:calc(${n/hm*100}% + 2px)">${n}</b>`:''}<small>${i%3?'':(i%12||12)+(i<12?'a':'p')}</small></div>`).join('');
+  const C={sent:'var(--grn)',scheduled:'var(--gol)',error:'var(--cor)'};
+  $('#chPlat').innerHTML=['ig','fb','li'].map(k=>{const st={sent:0,scheduled:0,error:0};P.forEach(g=>{if(g.p[k])st[g.p[k].st]++;});const t=st.sent+st.scheduled+st.error;return `<div class="hb"><span style="display:flex;gap:8px;align-items:center">${pfi(k)}${PN[k]}</span><div class="tr">${Object.keys(st).map(s=>`<i title="${SN[s]}: ${st[s]}" style="width:${st[s]/t*100}%;background:${C[s]}"></i>`).join('')}</div><span class="n">${t}</span></div>`;}).join('')+`<div class="hkey">${Object.keys(C).map(s=>`<span style="--k:${C[s]}">${SN[s]}</span>`).join('')}</div>`;
+}
+let cm=MN[today.slice(0,7)]?today.slice(0,7):'2026-12',cv=innerWidth<700?'list':'month';
+function cal(){
+  $$('[data-cv]').forEach(b=>b.classList.toggle('on',b.dataset.cv===cv));$('#cal').style.display=cv==='month'?'':'none';$('#clist').style.display=cv==='list'?'':'none';
+  if(cv==='list'){$('#calTabs').innerHTML=MS.map(m=>`<button class="${m===cm?'on':''}" data-m="${m}">${MN[m].slice(0,3)}</button>`).join('');
+    const ds=[...new Set(P.filter(g=>g.d.startsWith(cm)).map(g=>g.d))].sort();
+    $('#clist').innerHTML=ds.map(d=>{const it=P.filter(g=>g.d===d),f=it.filter(isFeed);return `<button class="card lday ${d===today?'today':''}" data-day="${d}" id="ld${d}"><div class="db"><small>${fmtD(d,{weekday:'short'})}</small><b>${+d.slice(8)}</b></div><div class="lr">${f.slice(0,6).map(sp).join('')}</div><div class="cn">${Object.keys(KN).map(k=>{const n=it.filter(g=>g.k===k).length;return n?`<span class="tag ${k}">${n} ${n>1?KP[k].toLowerCase():KN[k].toLowerCase()}</span>`:''}).join('')}</div></button>`;}).join('');return;}
+  $('#calTabs').innerHTML=MS.map(m=>`<button class="${m===cm?'on':''}" data-m="${m}">${MN[m]}</button>`).join('');
+  const[y,mo]=cm.split('-').map(Number),first=new Date(y,mo-1,1).getDay(),days=new Date(y,mo,0).getDate();
+  let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="dow">${d}</div>`).join('')+'<div class="cc out"></div>'.repeat(first);
+  for(let d=1;d<=days;d++){const ds=`${cm}-${String(d).padStart(2,'0')}`,it=P.filter(g=>g.d===ds);
+    if(!it.length){h+=`<div class="cc off"><div class="dn">${d}</div></div>`;continue;}
+    const f=it.filter(isFeed),cls=ds===today?'today':ds>today?'fut':'',mk=ds===today?'<small>Today</small>':ds>today?'<small>Scheduled</small>':'';
+    h+=`<button class="cc ${cls}" data-day="${ds}" aria-label="${fmtD(ds)}"><div class="dn">${d}${mk}</div><div class="th">${(f.length?f:it).slice(0,3).map(g=>`<span class="${g.k}" style="display:contents">${sp(g)}</span>`).join('')}</div><div class="cn">${Object.keys(KN).map(k=>{const n=it.filter(g=>g.k===k).length;return n?`<span class="tag ${k}" title="${n} ${KP[k].toLowerCase()}"><b>${n}</b><em> ${n>1?KP[k].toLowerCase():KN[k].toLowerCase()}</em></span>`:''}).join('')}</div></button>`;}
+  $('#cal').innerHTML=h;
+}
+
+function postCard(g){if(g.k==='story')return storyRow(g);const ks=PK(g),first=ks[0];
+  return `<article class="card pc ${g.k}" id="pc${g.id}"><div class="media"><button class="cover" data-open="${g.id}" aria-label="Open post">${slide(g,0,'60vh').replace('<i ','<i class="sp" ')}${g.n>1?`<span class="cnt">1/${g.n}</span>`:''}</button>
+   ${g.n>1?`<div class="thumbs">${Array.from({length:g.n},(_,j)=>`<button class="${j?'':'on'}" data-thumb="${g.id}:${j}">${slide(g,j,'60px')}</button>`).join('')}</div>`:''}</div>
+   <div><div class="pmeta"><span class="tm">${fmtT(g.t)} PKT</span>${tag(g)}<span class="chip ${stOf(g)}">${SN[stOf(g)]}</span><span class="chip">${esc(g.ph)}</span></div>
+   <h4>${hl(g.title)}</h4>
+   <div class="caps"><div class="ctabs">${ks.map(k=>`<button class="${k===first?'on':''}" data-ctab="${g.id}:${k}">${pfi(k)}${PN[k]}</button>`).join('')}</div>
+   ${ks.map(k=>{const v=g.p[k];return `<div class="cpane ${k===first?'on':''}" data-cp="${g.id}:${k}">${v.text?`<pre>${caption(v.text)}</pre>`:'<p style="margin:0;color:var(--mut)">No caption. Stories go out without text.</p>'}
+     <div class="cfoot"><span>${v.sent?(v.st==='sent'?'Went out ':'')+esc(v.sent):'Scheduled for '+fmtD(g.d)+', '+fmtT(g.t)} · ${v.via==='buffer'?'via Buffer':'posted directly on '+PN[k]}${v.cr?' · added to Buffer '+fmtD(v.cr.slice(0,10),{month:'short',day:'numeric'})+', '+fmtT(v.cr.slice(11)):''}${(v.mv||[]).length?' · moved '+v.mv.length+'×, last from '+fmtD(v.mv[v.mv.length-1][0].slice(0,10),{month:'short',day:'numeric'})+', '+fmtT(v.mv[v.mv.length-1][0].slice(11)):''}${v.size?' · '+esc(v.size):''}${v.alt.length?' · alt text on '+v.alt.length:''}</span>
+     <span style="display:flex;gap:6px">${v.pdf?`<a class="btn ghost" href="${esc(v.pdf)}">${ic('open')}PDF</a>`:''}${v.text?`<button class="btn" data-copy="${g.id}:${k}">${ic('copy')}Copy</button>`:''}</span></div>${v.err?`<div class="err"><b>Failed:</b> ${esc(v.err)}</div>`:''}</div>`;}).join('')}</div>
+   ${g.vid?`<p style="margin:10px 0 0"><a class="btn ghost" href="${esc(g.vid)}">${ic('play')}Watch the reel</a></p>`:''}</div></article>`;}
+
+function storyRow(g){const st=stOf(g),ks=PK(g);return `<div class="card srow story"><button data-open="${g.id}" aria-label="Open story">${sp(g)}</button><div><div class="pmeta"><span class="tm">${fmtT(g.t)} PKT</span>${tag(g)}<span class="chip ${st}">${SN[st]}</span></div><b>${hl(g.title)}</b><small>${ks.map(k=>PN[k]).join(' + ')} · no caption</small></div></div>`;}
+let drawerDay=null;
+const ordered=it=>{const f=it.filter(isFeed),s=it.filter(g=>!isFeed(g)),o=[];f.forEach(x=>{o.push(x);s.filter(y=>y.t===x.t&&!o.includes(y)).forEach(y=>o.push(y));});s.forEach(y=>{if(!o.includes(y))o.push(y);});return o;};
+function openDay(ds){drawerDay=ds;const it=ordered(P.filter(g=>g.d===ds)),all=[...new Set(P.map(g=>g.d))].sort(),i=all.indexOf(ds);
+  $('#dpanel').innerHTML=`<div class="dtop"><div><h2>${fmtD(ds,{weekday:'long',month:'long',day:'numeric'})}</h2><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">${Object.keys(KN).map(k=>{const n=it.filter(g=>g.k===k).length;return n?`<span class="tag ${k}">${n} ${n>1?KP[k].toLowerCase():KN[k].toLowerCase()}</span>`:''}).join('')}</div></div><div class="nb"><button class="xbtn" data-day="${all[i-1]||''}" ${all[i-1]?'':'disabled'} aria-label="Previous day">${ic('l')}</button><button class="xbtn" data-day="${all[i+1]||''}" ${all[i+1]?'':'disabled'} aria-label="Next day">${ic('r')}</button><button class="xbtn" data-close aria-label="Close">${ic('x')}</button></div></div>${it.map(postCard).join('')}`;
+  $('#drawer').classList.add('on');$('#dpanel').scrollTop=0;document.body.style.overflow='hidden';}
+function closeDay(){$('#drawer').classList.remove('on');drawerDay=null;if(!$('#vw').classList.contains('on'))document.body.style.overflow='';}
+
+let ctx=[],cur=null,curPlat=null;
+function openPost(id,plat){if(!location.hash.includes('posts'))Q='';const g=P[id];cur=g;const ks=PK(g);curPlat=plat&&g.p[plat]?plat:ks[0];
+  if(!ctx.includes(id))ctx=P.filter(x=>x.d===g.d).map(x=>x.id);
+  const i=ctx.indexOf(id);$('#vprev').disabled=i<=0;$('#vnext').disabled=i>=ctx.length-1;$('#vprev').style.opacity=i<=0?.3:1;$('#vnext').style.opacity=i>=ctx.length-1?.3:1;
+  $('#vbox').innerHTML=`<div class="vmedia"><div class="vtrack" id="vt">${Array.from({length:g.n},(_,j)=>`<div class="vs">${slide(g,j,'calc(100vh - 40px)')}</div>`).join('')}</div>${g.n>1?`<button class="vnav p" data-vs="-1" aria-label="Previous slide">${ic('l')}</button><button class="vnav n" data-vs="1" aria-label="Next slide">${ic('r')}</button><div class="dots" id="vd">${Array.from({length:g.n},(_,j)=>`<i class="${j?'':'on'}"></i>`).join('')}</div>`:''}</div>
+  <div class="vside"><div class="vtop"><div class="av"><img src="img/rubikon.png" alt=""></div><div><b>rubikstechnology</b><small>${fmtD(g.d)} · ${fmtT(g.t)} PKT</small></div><span style="margin-left:auto">${tag(g)}</span></div>
+  <div class="vtitle">${esc(g.title)}</div>
+  <div class="vplat">${ks.map(k=>`<button class="${k===curPlat?'on':''}" data-vp="${k}">${pfi(k)}${PN[k]}</button>`).join('')}</div><div id="vpd" style="display:flex;flex-direction:column;min-height:0;flex:1"></div></div>`;
+  vplat();const vt=$('#vt');if(g.n>1)vt.addEventListener('scroll',()=>{const c=Math.round(vt.scrollLeft/vt.clientWidth);$$('#vd i').forEach((d,j)=>d.classList.toggle('on',j===c));});
+  $('#vw').classList.add('on');document.body.style.overflow='hidden';}
+function vplat(){const g=cur,k=curPlat,v=g.p[k];$$('[data-vp]').forEach(b=>b.classList.toggle('on',b.dataset.vp===k));
+  $('#vpd').innerHTML=`<div class="vinfo"><span class="chip ${v.st}">${SN[v.st]}</span>${v.sent?`<span>${v.st==='sent'?'went out':'due'} ${esc(v.sent)}</span>`:''}<span>${v.via==='buffer'?'via Buffer':'posted directly'}</span>${v.cr?`<span>added to Buffer ${fmtD(v.cr.slice(0,10),{month:'short',day:'numeric'})}, ${fmtT(v.cr.slice(11))}</span>`:''}${(v.mv||[]).length?`<span class="chip scheduled">Moved from ${fmtD(v.mv[v.mv.length-1][0].slice(0,10),{month:'short',day:'numeric'})}, ${fmtT(v.mv[v.mv.length-1][0].slice(11))}</span>`:''}${v.size?`<span>${esc(v.size)}</span>`:''}</div>
+  <div class="vcap">${v.text?caption(v.text):'<span style="color:var(--mut)">No caption. Stories go out without text.</span>'}${v.err?`<div class="err"><b>Failed:</b> ${esc(v.err)}</div>`:''}</div>
+  <div class="vfoot">${v.text?`<button class="btn" data-copy="${g.id}:${k}">${ic('copy')}Copy caption</button>`:''}${g.vid?`<a class="btn ghost" href="${esc(g.vid)}">${ic('play')}Watch reel</a>`:''}${v.pdf?`<a class="btn ghost" href="${esc(v.pdf)}">${ic('open')}LinkedIn PDF</a>`:''}</div>`;}
+function closePost(){$('#vw').classList.remove('on');if(!$('#drawer').classList.contains('on'))document.body.style.overflow='';}
+function stepPost(d){const i=ctx.indexOf(cur.id)+d;if(i>=0&&i<ctx.length)openPost(ctx[i],curPlat);}
+
+const IGF=()=>P.filter(g=>g.p.ig&&isFeed(g)&&g.p.ig.st!=='error');
+let gDays=[],pm=cm;
+function grid(){const F=IGF();gDays=[...new Set(F.map(g=>g.d))].sort();const s=$('#scrub');s.max=gDays.length-1;
+  if(s.dataset.init!=='1'){let i=gDays.findIndex(d=>d>today);s.value=i<0?gDays.length-1:Math.max(0,i-1);s.dataset.init='1';}
+  drawGrid();plan();}
+function drawGrid(){const d=gDays[+$('#scrub').value],F=IGF().filter(g=>g.d<=d).sort((a,b)=>(b.d+b.t).localeCompare(a.d+a.t));
+  $('#scrubLbl').textContent=fmtD(d,{weekday:'short',month:'long',day:'numeric'});$('#igCount').textContent=F.length;ctx=F.map(g=>g.id);
+  $('#iggrid').innerHTML=F.map(g=>`<button class="gt" data-open="${g.id}" data-ctx="grid" aria-label="${esc(g.title)}">${sp(g)}${g.k==='carousel'?ic('multi'):g.k==='reel'?ic('play'):''}</button>`).join('');}
+function plan(){$('#planM').innerHTML=MS.map(m=>`<button class="${m===pm?'on':''}" data-pm="${m}">${MN[m].slice(0,3)}</button>`).join('');
+  const F=IGF().filter(g=>g.d.startsWith(pm)),ds=[...new Set(F.map(g=>g.d))].sort().reverse();
+  $('#plan').innerHTML=ds.map(d=>{const it=F.filter(g=>g.d===d).sort((a,b)=>b.t.localeCompare(a.t));return `<div class="prow"><div class="pl"><b>${fmtD(d,{month:'short',day:'numeric'})}</b><span>${fmtD(d,{weekday:'long'})}</span></div>${it.slice(0,3).map(g=>`<button class="gt" data-open="${g.id}">${sp(g)}</button>`).join('')}</div>`;}).join('');}
+
+let plim=6;
+function posts(){const m=$('#fM').value,p=$('#fP').value,k=$('#fK').value,s=$('#fS').value,q=$('#fQ').value.toLowerCase().trim();Q=$('#fQ').value.trim();
+  const f=P.filter(g=>(!m||g.d.startsWith(m))&&(!p||g.p[p])&&(!k||g.k===k)&&(!s||Object.values(g.p).some(v=>v.st===s))&&(!q||(g.title+' '+Object.values(g.p).map(v=>v.text).join(' ')).toLowerCase().includes(q)));
+  const ds=[...new Set(f.map(g=>g.d))].sort().reverse();$('#fCount').textContent=f.length+' posts on '+ds.length+' days';ctx=f.map(g=>g.id);
+  $('#plist').innerHTML=ds.slice(0,plim).map(d=>{const it=f.filter(g=>g.d===d);return `<div class="dayh"><div class="db"><small>${fmtD(d,{month:'short'})}</small><b>${+d.slice(8)}</b></div><div><h3>${fmtD(d,{weekday:'long',month:'long',day:'numeric'})}</h3><p>${Object.keys(KN).map(t=>{const n=it.filter(g=>g.k===t).length;return n?`<span class="tag ${t}">${n} ${n>1?KP[t].toLowerCase():KN[t].toLowerCase()}</span>`:''}).join('')}</p></div></div>${ordered(it).map(postCard).join('')}`;}).join('')||'<div class="empty">No posts match. Try a shorter search or clear a filter.</div>';
+  $('#pmore').style.display=ds.length>plim?'block':'none';}
+
+let rm='all';
+function reels(){const seen={};P.filter(g=>g.k==='reel').forEach(g=>{const key=g.vid||g.title;(seen[key]=seen[key]||[]).push(g);});
+  let R=Object.values(seen).map(a=>a.sort((x,y)=>(x.d+x.t).localeCompare(y.d+y.t))).sort((a,b)=>(b[0].d+b[0].t).localeCompare(a[0].d+a[0].t));
+  const grp={all:'All',dio:'Tiny Diorama 13–37',early:'Earlier tests'};
+  $('#rTabs').innerHTML=Object.entries(grp).map(([k,l])=>`<button class="${k===rm?'on':''}" data-rm="${k}">${l}</button>`).join('');
+  if(rm==='dio')R=R.filter(a=>a[0].rn);if(rm==='early')R=R.filter(a=>!a[0].rn);
+  ctx=R.map(a=>a[0].id);
+  $('#rg').innerHTML=R.map(a=>{const g=a[0],pl=[...new Set(a.flatMap(x=>Object.keys(x.p)))];return `<button class="card rc" data-open="${g.id}">${slide(g,0,'100vh').replace('<i ','<i class="rimg" ')}<div class="ri"><b>${esc(g.title)}</b><span>${a.length>1?'First out ':''}${fmtD(g.d)}${a.length>1?' · '+a.length+' posts':''}</span><div class="rpf">${pl.map(pfi).join('')}<span class="chip ${stOf(g)}" style="margin-left:auto">${SN[stOf(g)]}</span></div></div></button>`;}).join('');}
+
+let lgSort='new',lgOpen=null;
+function changes(){const H=(META.history||[]).slice().reverse(),mv=H.filter(h=>h.t==='moved'),rm=H.filter(h=>h.t==='removed');
+  const pidMap={};P.forEach(g=>PK(g).forEach(k=>pidMap[g.p[k].pid]=g));
+  const row=h=>{const g=pidMap[h.pid];const when=h.t==='moved'?`Moved from <b>${fmtD(h.from.slice(0,10),{month:'short',day:'numeric'})}, ${fmtT(h.from.slice(11))}</b> to <b>${fmtD(h.to.slice(0,10),{month:'short',day:'numeric'})}, ${fmtT(h.to.slice(11))}</b>`:`Removed from Buffer (was due ${fmtD(h.from.slice(0,10),{month:'short',day:'numeric'})}, ${fmtT(h.from.slice(11))})`;
+    return `<button class="lr2" ${g?`data-open="${g.id}"`:''}>${g?sp(g):'<i class="sp"></i>'}<div><b>${esc(g?g.title:(h.title||'Deleted post'))}</b><small>${h.pl?PN[h.pl]+' · ':''}${when}</small></div><div class="w">Noticed ${fmtD(h.seen.slice(0,10),{month:'short',day:'numeric'})}</div></button>`;};
+  const n=mv.length+rm.length;
+  $('#lgChanges').innerHTML=`<div class="lgh" style="cursor:default"><div class="db" style="background:var(--cor)"><small>Since</small><b style="font-size:16px">Dec 4</b></div><div><h3>Rescheduled and removed posts</h3><p>Every day the calendar checks Buffer. If a post's time changed or it was deleted, it shows up here with the old and new time.</p></div><div class="big">${n}<small>changes</small></div></div><div class="lgb" style="display:block">${n?[...mv,...rm].map(row).join(''):'<p style="color:var(--mut);margin:6px 0">No changes yet. Tracking started Dec 4, 2026; anything moved before that only shows its current time.</p>'}</div>`;}
+function log(){changes();const S={};P.forEach(g=>PK(g).forEach(k=>{const c=g.p[k].cr;if(!c)return;const d=c.slice(0,10);(S[d]=S[d]||[]).push([g,k,c]);}));
+  let ds=Object.keys(S).sort();if(lgSort==='new')ds.reverse();
+  $('#lgTabs').innerHTML=[['new','Newest first'],['old','Oldest first']].map(([k,l])=>`<button class="${k===lgSort?'on':''}" data-lgs="${k}">${l}</button>`).join('');
+  $('#lglist').innerHTML=ds.map(d=>{const L=S[d].sort((a,b)=>(a[0].d+a[0].t).localeCompare(b[0].d+b[0].t)),pd=L.map(x=>x[0].d).sort(),times=L.map(x=>x[2].slice(11)).sort();
+    const gs=[...new Set(L.map(x=>x[0]))];
+    return `<div class="card lg ${lgOpen===d?'open':''}" id="lg${d}"><button class="lgh" data-lg="${d}"><div class="db"><small>${fmtD(d,{month:'short'})}</small><b>${+d.slice(8)}</b></div><div><h3>${fmtD(d,{weekday:'long',month:'long',day:'numeric'})}</h3><p>Scheduled between ${fmtT(times[0])} and ${fmtT(times[times.length-1])} · covers posts from ${fmtD(pd[0],{month:'short',day:'numeric'})} to ${fmtD(pd[pd.length-1],{month:'short',day:'numeric'})}</p>
+      <div class="lgt">${Object.keys(KN).map(k=>{const n=gs.filter(g=>g.k===k).length;return n?`<span class="tag ${k}">${n} ${n>1?KP[k].toLowerCase():KN[k].toLowerCase()}</span>`:''}).join('')}${['ig','fb','li'].map(k=>{const n=L.filter(x=>x[1]===k).length;return n?`<span class="chip">${PN[k]} ${n}</span>`:''}).join('')}</div></div><div class="big">${L.length}<small>posts ${lgOpen===d?'▲':'▼'}</small></div></button>
+      <div class="lgb">${lgOpen===d?gs.map(g=>`<button class="lr2" data-open="${g.id}">${sp(g)}<div><b>${esc(g.title)}</b><small>${tag(g)} ${PK(g).filter(k=>g.p[k].cr&&g.p[k].cr.startsWith(d)).map(k=>PN[k]).join(', ')}</small></div><div class="w">Goes out ${fmtD(g.d,{month:'short',day:'numeric'})}, ${fmtT(g.t)}<br>added ${fmtT(L.find(x=>x[0]===g)[2].slice(11))}</div></button>`).join(''):''}</div></div>`;}).join('');}
+const V={overview,log,calendar:cal,grid,posts,reels,playbook:()=>{}};
+function route(){const v=V[location.hash.slice(1)]?location.hash.slice(1):'overview';$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));V[v]();window.scrollTo(0,0);}
+
+document.addEventListener('click',e=>{
+  if(e.target===$('#drawer')){closeDay();return;}if(e.target===$('#vw')){closePost();return;}
+  const t=e.target.closest('[data-lg],[data-lgs],[data-logday],[data-mode],[data-open],[data-day],[data-m],[data-cv],[data-go],#goToday,[data-month],[data-close],[data-copy],[data-ctab],[data-thumb],[data-vp],[data-vs],[data-pm],[data-rm],#vclose,#vprev,#vnext,#scrubToday,#scrubEnd,#pmore');if(!t||t.disabled)return;const d=t.dataset;
+  if(d.lg){lgOpen=lgOpen===d.lg?null:d.lg;log();return;}
+  if(d.lgs){lgSort=d.lgs;log();return;}
+  if(d.logday){e.preventDefault();lgOpen=d.logday;if(location.hash!=='#log')location.hash='log';else log();setTimeout(()=>{const el=$('#lg'+d.logday);el&&el.scrollIntoView({block:'start'});},80);return;}
+  if(d.mode!==undefined){setMode(d.mode==='toggle'?!document.documentElement.classList.contains('dk'):d.mode==='dark');return;}
+  if(d.open!==undefined){e.preventDefault();const id=+d.open;if(t.closest('#dpanel'))ctx=P.filter(x=>x.d===P[id].d).map(x=>x.id);else if(t.closest('#nextList'))ctx=P.filter(g=>g.d+' '+g.t>nowStamp&&isFeed(g)).map(g=>g.id);else if(t.closest('#heroStrip'))ctx=[...$$('#heroStrip [data-open]')].map(b=>+b.dataset.open);else if(t.closest('#alerts'))ctx=[...$$('#alerts [data-open]')].map(b=>+b.dataset.open);else if(t.closest('#iggrid,#plan'))ctx=[...$$('#iggrid [data-open]')].map(b=>+b.dataset.open);openPost(id,d.plat);}
+  else if(d.day!==undefined){if(d.day)openDay(d.day);}
+  else if(d.m){cm=d.m;cal();}
+  else if(d.cv){cv=d.cv;cal();}
+  else if(d.go!==undefined){['fM','fP','fK','fS'].forEach(i=>$('#'+i).value='');$('#fQ').value='';if(d.go){const[a,b]=d.go.split('=');$('#'+a).value=b;}location.hash='posts';posts();}
+  else if(d.month){cm=d.month;location.hash='calendar';}
+  else if(d.close!==undefined)closeDay();
+  else if(d.copy){const[id,k]=d.copy.split(':');copy(P[id].p[k].text);}
+  else if(d.ctab){const[id,k]=d.ctab.split(':');$$(`[data-ctab^="${id}:"]`).forEach(b=>b.classList.toggle('on',b.dataset.ctab===d.ctab));$$(`[data-cp^="${id}:"]`).forEach(p=>p.classList.toggle('on',p.dataset.cp===d.ctab));}
+  else if(d.thumb){const[id,j]=d.thumb.split(':').map(Number),g=P[id],c=$('#pc'+id);c.querySelector('.cover').innerHTML=slide(g,j,'60vh').replace('<i ','<i class="sp" ')+`<span class="cnt">${j+1}/${g.n}</span>`;c.querySelectorAll('.thumbs button').forEach((b,i)=>b.classList.toggle('on',i===j));}
+  else if(d.vp){curPlat=d.vp;vplat();}
+  else if(d.vs){const vt=$('#vt');vt.scrollBy({left:+d.vs*vt.clientWidth,behavior:'smooth'});}
+  else if(d.pm){pm=d.pm;plan();}
+  else if(d.rm){rm=d.rm;reels();}
+  else if(t.id==='goToday'){cm=MN[today.slice(0,7)]?today.slice(0,7):cm;cal();if(P.some(g=>g.d===today))openDay(today);}
+  else if(t.id==='vclose')closePost();else if(t.id==='vprev')stepPost(-1);else if(t.id==='vnext')stepPost(1);
+  else if(t.id==='scrubToday'){let i=gDays.findIndex(x=>x>today);$('#scrub').value=i<0?gDays.length-1:Math.max(0,i-1);drawGrid();}
+  else if(t.id==='scrubEnd'){$('#scrub').value=gDays.length-1;drawGrid();}
+  else if(t.id==='pmore'){plim+=6;posts();}
+});
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;
+  if($('#vw').classList.contains('on')){if(e.key==='Escape')closePost();if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const d=e.key==='ArrowRight'?1:-1,vt=$('#vt'),c=Math.round(vt.scrollLeft/vt.clientWidth),n=cur.n;if(c+d>=0&&c+d<n)vt.scrollTo({left:(c+d)*vt.clientWidth,behavior:'smooth'});else stepPost(d);}}
+  else if($('#drawer').classList.contains('on')){if(e.key==='Escape')closeDay();const b=e.key==='ArrowRight'?$('#dpanel [aria-label="Next day"]'):e.key==='ArrowLeft'?$('#dpanel [aria-label="Previous day"]'):null;if(b&&!b.disabled)openDay(b.dataset.day);}});
+$('#scrub').addEventListener('input',drawGrid);
+['fM','fP','fK','fS','fQ'].forEach(i=>$('#'+i).addEventListener('input',()=>{plim=6;posts();}));
+window.addEventListener('hashchange',route);
+fetch('data/posts.json').then(r=>r.json()).then(d=>{P=d.posts||d;P.forEach(g=>{if(g.sl)g.n=g.sl.length;});META=d.meta||{};if(META.AW){AW=META.AW;AH=META.AH;}const c={};P.forEach(g=>{const m=g.d.slice(0,7);c[m]=Math.max(c[m]||0,g.si+1);});for(const m in c)ROWS[m]=Math.ceil(c[m]/12);nav();route();}).catch(()=>{document.querySelector('.main').insertAdjacentHTML('afterbegin','<p class="empty">Could not load the posts. Reload the page to try again.</p>');});
+}
+</script>
+</body>
+</html>
