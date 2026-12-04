@@ -10,6 +10,8 @@ Steps (all in /home/claude):
 3. Buffer list_posts: organizationId above, first 100, sort dueAt asc, dueAt {start: W, end: W + 120 days}.
    Page with `after` = pageInfo.endCursor until hasNextPage is false. Each result is too big to show and
    is saved to a file; copy every saved file into /home/claude/pages/ (one file per page).
+   If a page comes back inline (small result), write that JSON yourself to /home/claude/pages/pNN.json.
+   If the whole window returns no posts, still run step 4 (it keeps older posts and records deletions).
    If get_account shows a different email than seo@rubikstechnology.com, STOP and report it.
 4. `cd calendar-builder && python3 build.py /home/claude/pages W`
    It prints the number of posts, changed files and missing images, and writes out/changed.json.
