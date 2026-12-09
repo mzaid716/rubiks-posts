@@ -18,9 +18,13 @@ spec.json (one listing):
   "short_sale": false, "days_on_site": 3,
   "open_house": {"k":"THIS SATURDAY","d":"DEC 12","t":"11 AM – 3 PM","when":"this Saturday"},
   "frame": {"pos":"center","side":"right","tt":350,"tr":26,"seal_top":470},
-  "story": true
+  "story": true,
+  "layer": true                          # layered heading (roof in front of letters); the kit decides per photo
 }
 Outputs: cover.jpg (1080x1350), 02.jpg..10.jpg (1080x1350), story.jpg (1080x1920 if story), layout.json.
+layout.json "layered_heading" says whether the roof was put in front of the heading letters and why not when it wasn't
+(it is only used when at least 75% of the letters sit on clear sky and a roofline/tree actually crosses them).
+If the layered cover looks wrong (patchy edges, a letter hard to read), set "layer": false and render again.
 Look at every output before sending it to Zaid. If the house is covered, change frame.pos / frame.side / frame.tt and render again.
 """
 import base64, json, os, sys, mimetypes
@@ -216,7 +220,11 @@ def main(spec_path, out):
             pg.evaluate("document.fonts.ready")
             pg.wait_for_timeout(300)
             pg.screenshot(path=path, type="jpeg", quality=93)
-        shot(cover_html(s), 1080, 1350, os.path.join(out, "cover.jpg"))
+        cov = cover_html(s)
+        if s.get("layer", True):
+            shot(cov, 1080, 1350, os.path.join(out, "_with.png"))
+            shot(cov.replace('<div class="mast pf" style="', '<div class="mast pf" style="visibility:hidden;'), 1080, 1350, os.path.join(out, "_without.png"))
+        shot(cov, 1080, 1350, os.path.join(out, "cover.jpg"))
         layout["cover"] = pg.evaluate("""()=>{const q=s=>{const e=document.querySelector(s);return e?e.getBoundingClientRect().toJSON():null};
             const r=document.createRange();r.selectNodeContents(document.querySelector('.line'));const l=r.getBoundingClientRect();
             const dx=q('.fstrip .dx');const b=q('.seal')||q('.oht');const hit=b&&l.top<b.bottom&&l.bottom>b.top&&l.right>b.left&&l.left<b.right;return {badge_overlaps_line:!!hit,line_right:Math.round(l.right),seal:q('.seal')||q('.oht'),details_lines:Math.round(dx.height/37),mast_width:Math.round(q('.mast').width)}}""")
@@ -229,6 +237,12 @@ def main(spec_path, out):
             shot(html, 1080, 1920, os.path.join(out, "story.jpg"))
             layout["story"] = pg.evaluate("()=>({photo:document.getElementById('photo').getBoundingClientRect().toJSON(),card:document.getElementById('card').getBoundingClientRect().toJSON()})")
         b.close()
+    if s.get("layer", True):
+        from layer import layer
+        layout["layered_heading"] = layer(os.path.join(out, "_with.png"), os.path.join(out, "_without.png"), os.path.join(out, "cover.jpg"))
+        for f in (() if os.environ.get("KEEP") else ("_with.png", "_without.png", "_tmp.png")):
+            try: os.remove(os.path.join(out, f))
+            except OSError: pass
     json.dump(layout, open(os.path.join(out, "layout.json"), "w"), indent=1)
     print(json.dumps(layout))
 
