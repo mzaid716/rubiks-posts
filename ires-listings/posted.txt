@@ -1,3 +1,5 @@
 # IRES featured-property post log. One line per post. Newest at the bottom.
 # date (LV) | type | address | MLS# | price | notes
 2026-12-09 | open_house_announce | 1121 Copper Grass Street, Henderson 89011 | 2830229 | $488,888 | open house Sat Dec 12 11 AM-3 PM; feed + story; posted now
+2026-12-09 | open_house_announce | 5797 Dana Rogers Drive, Las Vegas 89110 | 2792330 | $350,000 | 11:30 AM; feed + story (open house Sun Dec 13 11 AM-2:30 PM)
+2026-12-09 | just_listed | 2327 Bridle Wreath Lane, Las Vegas 89156 | 2838236 | $399,000 | 5:30 PM; feed + story (short sale)
