@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/2327-bridle-wreath/ph/33.jpg",
+ "slides": [
+  "/tmp/2327-bridle-wreath/ph/04.jpg",
+  "/tmp/2327-bridle-wreath/ph/07.jpg",
+  "/tmp/2327-bridle-wreath/ph/10.jpg",
+  "/tmp/2327-bridle-wreath/ph/13.jpg",
+  "/tmp/2327-bridle-wreath/ph/16.jpg",
+  "/tmp/2327-bridle-wreath/ph/17.jpg",
+  "/tmp/2327-bridle-wreath/ph/27.jpg",
+  "/tmp/2327-bridle-wreath/ph/02.jpg",
+  "/tmp/2327-bridle-wreath/ph/29.jpg"
+ ],
+ "addr": "2327 Bridle Wreath Lane",
+ "city": "Las Vegas, NV 89156",
+ "price": "$399,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,790",
+   "SQ FT"
+  ],
+  [
+   "POOL",
+   "& SPA"
+  ]
+ ],
+ "line": "Outdoor kitchen <i>&amp; a big patio.</i>",
+ "lead": "Resort-style backyard.",
+ "det": "Two fireplaces, a 3-car garage and a remodeled primary bath with a soaking tub.",
+ "tags": [
+  "Raised spa",
+  "Outdoor kitchen",
+  "3-car garage"
+ ],
+ "short_sale": true,
+ "days_on_site": 2,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 26,
+  "seal_top": 480
+ },
+ "story": true,
+ "layer": true
+}
