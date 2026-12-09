@@ -1,0 +1,3 @@
+# IRES featured-property post log. One line per post. Newest at the bottom.
+# date (LV) | type | address | MLS# | price | notes
+2026-12-09 | open_house_announce | 1121 Copper Grass Street, Henderson 89011 | 2830229 | $488,888 | open house Sat Dec 12 11 AM-3 PM; feed + story; posted now
