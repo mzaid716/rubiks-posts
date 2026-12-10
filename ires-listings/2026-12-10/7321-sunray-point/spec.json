@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/7321-sunray-point/ph/040.jpg",
+ "slides": [
+  "/tmp/7321-sunray-point/ph/004.jpg",
+  "/tmp/7321-sunray-point/ph/008.jpg",
+  "/tmp/7321-sunray-point/ph/011.jpg",
+  "/tmp/7321-sunray-point/ph/014.jpg",
+  "/tmp/7321-sunray-point/ph/016.jpg",
+  "/tmp/7321-sunray-point/ph/018.jpg",
+  "/tmp/7321-sunray-point/ph/024.jpg",
+  "/tmp/7321-sunray-point/ph/031.jpg",
+  "/tmp/7321-sunray-point/ph/033.jpg"
+ ],
+ "addr": "7321 Sunray Point Street",
+ "city": "North Las Vegas, NV 89084",
+ "price": "$420,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,444",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Corner lot <i>in a gated community.</i>",
+ "lead": "Move-in ready.",
+ "det": "Granite island kitchen, an upstairs loft, a tankless water heater and a water softener.",
+ "tags": [
+  "Upstairs loft",
+  "Granite island kitchen",
+  "Tankless water heater"
+ ],
+ "short_sale": false,
+ "days_on_site": 4,
+ "frame": {
+  "pos": "25% center",
+  "side": "left",
+  "tr": 26,
+  "seal_top": 360
+ },
+ "story": true,
+ "layer": true
+}

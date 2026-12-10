@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/8821-greensboro/ph/002.jpg",
+ "slides": [
+  "/tmp/8821-greensboro/ph/004.jpg",
+  "/tmp/8821-greensboro/ph/008.jpg",
+  "/tmp/8821-greensboro/ph/006.jpg",
+  "/tmp/8821-greensboro/ph/013.jpg",
+  "/tmp/8821-greensboro/ph/035.jpg",
+  "/tmp/8821-greensboro/ph/038.jpg",
+  "/tmp/8821-greensboro/ph/029.jpg",
+  "/tmp/8821-greensboro/ph/076.jpg",
+  "/tmp/8821-greensboro/ph/070.jpg"
+ ],
+ "addr": "8821 Greensboro Lane",
+ "city": "Las Vegas, NV 89134",
+ "price": "$2.8M",
+ "old_price": null,
+ "tiles": [
+  [
+   "5",
+   "BEDS"
+  ],
+  [
+   "5",
+   "BATHS"
+  ],
+  [
+   "6,352",
+   "SQ FT"
+  ],
+  [
+   "POOL",
+   "& SPA"
+  ]
+ ],
+ "line": "Guard-gated <i>Tournament Hills.</i>",
+ "lead": "Custom Summerlin estate.",
+ "det": "Commercial-grade chef's kitchen, three fireplaces and a primary suite with a private balcony.",
+ "tags": [
+  "Chef's kitchen",
+  "Private balcony",
+  "4-car garage"
+ ],
+ "short_sale": false,
+ "days_on_site": 6,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 26,
+  "seal_top": 470
+ },
+ "story": true,
+ "layer": true
+}
