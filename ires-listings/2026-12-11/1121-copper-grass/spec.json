@@ -1,0 +1,61 @@
+{
+ "kind": "open_house",
+ "hero": "/tmp/1121-copper-grass/ph/001.jpg",
+ "slides": [
+  "/tmp/1121-copper-grass/ph/005.jpg",
+  "/tmp/1121-copper-grass/ph/009.jpg",
+  "/tmp/1121-copper-grass/ph/014.jpg",
+  "/tmp/1121-copper-grass/ph/021.jpg",
+  "/tmp/1121-copper-grass/ph/034.jpg",
+  "/tmp/1121-copper-grass/ph/036.jpg",
+  "/tmp/1121-copper-grass/ph/035.jpg",
+  "/tmp/1121-copper-grass/ph/018.jpg",
+  "/tmp/1121-copper-grass/ph/041.jpg"
+ ],
+ "addr": "1121 Copper Grass Street",
+ "city": "Henderson, NV 89011",
+ "price": "$488,888",
+ "old_price": null,
+ "tiles": [
+  [
+   "4",
+   "BEDS"
+  ],
+  [
+   "2.5",
+   "BATHS"
+  ],
+  [
+   "2,593",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Oversized primary suite <i>&amp; a walk-in shower.</i>",
+ "lead": "Room to spread out.",
+ "det": "Granite kitchen with a center island, an upstairs loft and a covered patio out back.",
+ "tags": [
+  "Walk-in shower",
+  "Upstairs loft",
+  "Covered patio"
+ ],
+ "short_sale": false,
+ "days_on_site": 44,
+ "open_house": {
+  "k": "TOMORROW",
+  "d": "DEC 12",
+  "t": "11 AM – 3 PM",
+  "when": "tomorrow"
+ },
+ "frame": {
+  "pos": "80% center",
+  "side": "right",
+  "tt": 350,
+  "tr": 12
+ },
+ "story": true,
+ "layer": true
+}

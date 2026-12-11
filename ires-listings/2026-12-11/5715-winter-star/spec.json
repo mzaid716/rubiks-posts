@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/5715-winter-star/ph/002.jpg",
+ "slides": [
+  "/tmp/5715-winter-star/ph/004.jpg",
+  "/tmp/5715-winter-star/ph/007.jpg",
+  "/tmp/5715-winter-star/ph/021.jpg",
+  "/tmp/5715-winter-star/ph/014.jpg",
+  "/tmp/5715-winter-star/ph/025.jpg",
+  "/tmp/5715-winter-star/ph/028.jpg",
+  "/tmp/5715-winter-star/ph/026.jpg",
+  "/tmp/5715-winter-star/ph/033.jpg",
+  "/tmp/5715-winter-star/ph/044.jpg"
+ ],
+ "addr": "5715 Winter Star Court",
+ "city": "Las Vegas, NV 89141",
+ "price": "$723,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "4",
+   "BEDS"
+  ],
+  [
+   "2.5",
+   "BATHS"
+  ],
+  [
+   "3,352",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Single story <i>in a gated community.</i>",
+ "lead": "Room to spread out.",
+ "det": "Island kitchen, a den, a gas fireplace and a grass backyard with a covered patio.",
+ "tags": [
+  "Versatile den",
+  "Gas fireplace",
+  "Grass backyard"
+ ],
+ "short_sale": false,
+ "days_on_site": 7,
+ "frame": {
+  "pos": "80% center",
+  "side": "right",
+  "tr": 8,
+  "seal_top": 440
+ },
+ "story": true,
+ "layer": true
+}
