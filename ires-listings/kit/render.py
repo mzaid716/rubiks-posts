@@ -16,7 +16,7 @@ spec.json (one listing):
   "lead": "Room to spread out.", "det": "Granite kitchen with ...",
   "tags": ["Walk-in shower","Upstairs loft","Covered patio"],
   "short_sale": false, "days_on_site": 3,
-  "open_house": {"k":"THIS SATURDAY","d":"DEC 12","t":"11 AM – 3 PM","when":"this Saturday"},
+  "open_house": {"k":"THIS SATURDAY","d":"DEC 12","t":"11 AM – 3 PM","when":"this Saturday"},   # k "TOMORROW" (reminder) = big white TOMORROW band on the ticket + big TOMORROW on the story
   "frame": {"pos":"center","side":"right","tt":350,"tr":26,"seal_top":470},
   "story": true,
   "layer": true                          # layered heading (roof in front of letters); the kit decides per photo
@@ -83,6 +83,7 @@ COVER_CSS = """
 .seal .tag{position:absolute;top:-22px;background:#fff;color:#C8102E;font-size:16px;font-weight:700;letter-spacing:.18em;padding:8px 16px;border-radius:30px;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .oht{position:absolute;width:300px;background:#C8102E;color:#fff;border-radius:22px;text-align:center;padding:26px 18px 0;box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;z-index:6}
 .oht .k{font-size:17px;letter-spacing:.32em;font-weight:600}
+.oht .kb{background:#fff;color:#C8102E;margin:-26px -18px 14px;padding:16px 0 12px;font-size:40px;line-height:1;letter-spacing:.05em;font-weight:700}
 .oht .d{font-family:'Playfair Display',serif;font-variant-numeric:lining-nums;font-size:76px;line-height:1;font-weight:700;margin:8px 0 4px}
 .oht hr{border:0;border-top:2px dashed rgba(255,255,255,.55);margin:16px 6px 14px}
 .oht .t{font-size:24px;font-weight:600;letter-spacing:.04em}
@@ -105,7 +106,7 @@ def cover_html(s):
     badge = ""
     if s["kind"] == "open_house":
         oh = s["open_house"]
-        badge = (f'<div class="oht" style="top:{fr.get("tt",350)}px;{pos}transform:{rot}"><div class="k">{oh["k"]}</div>'
+        badge = (f'<div class="oht" style="top:{fr.get("tt",350)}px;{pos}transform:{rot}"><div class="{'kb' if oh['k'].upper()=='TOMORROW' else 'k'}">{oh["k"]}</div>'
                  f'<div class="d">{oh["d"]}</div><hr><div class="t">{oh["t"]}</div>'
                  f'<div class="pr">LISTED AT<div>{s["price"]}</div></div></div>')
     else:
@@ -147,6 +148,14 @@ def foot_story(logo, col, top):
     return (f'<img src="{data_uri(os.path.join(KIT, logo))}" style="position:absolute;left:201px;top:{top}px;height:62px">'
             f'<div style="position:absolute;left:419px;top:{top}px;line-height:62px;font-size:26px;font-weight:600;letter-spacing:.08em;color:{col}">CALL OR TEXT 702.858.4211</div>')
 
+def when_block(oh):
+    # Reminder ("tomorrow"): big bold TOMORROW so it is the first thing people read (Zaid, Dec 11 2026).
+    if oh.get('when','').lower()=='tomorrow':
+        return ('<div style="position:absolute;left:0;width:1080px;top:214px;text-align:center;font-size:24px;letter-spacing:.5em;font-weight:600">OPEN HOUSE</div>'
+                '<div style="position:absolute;left:0;width:1080px;top:250px;text-align:center;font-size:86px;line-height:1;letter-spacing:.12em;font-weight:700;text-shadow:0 6px 20px rgba(0,0,0,.3)">TOMORROW</div>')
+    return ('<div style="position:absolute;left:0;width:1080px;top:238px;text-align:center;font-size:24px;letter-spacing:.5em;font-weight:600">OPEN HOUSE</div>'
+            f'<div class="scr" style="position:absolute;left:0;width:1080px;top:262px;text-align:center;font-size:88px">{oh["when"]}</div>')
+
 def story_html(s, ratio):
     u = data_uri(s["hero"])
     W = 920
@@ -156,8 +165,7 @@ def story_html(s, ratio):
         top = 680
         card_top = top + H - 48
         return f"""<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 22%,#C0282E 0%,#A61F24 55%,#8E1B1F 100%);color:#fff">
-<div style="position:absolute;left:0;width:1080px;top:238px;text-align:center;font-size:24px;letter-spacing:.5em;font-weight:600">OPEN HOUSE</div>
-<div class="scr" style="position:absolute;left:0;width:1080px;top:262px;text-align:center;font-size:88px">{oh['when']}</div>
+{when_block(oh)}
 <div class="pf" style="position:absolute;left:0;width:1080px;top:345px;text-align:center;font-size:222px;line-height:1;font-weight:900;letter-spacing:-2px;white-space:nowrap;background:url('{u}') 50% 0%/1500px auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #fff;filter:drop-shadow(0 0 18px rgba(255,255,255,.45)) drop-shadow(0 10px 24px rgba(0,0,0,.35))">{oh['d']}</div>
 <div style="position:absolute;left:0;width:1080px;top:585px;text-align:center"><span style="display:inline-block;background:#fff;color:#C8102E;font-size:44px;font-weight:700;padding:12px 40px;border-radius:60px;box-shadow:0 12px 30px rgba(0,0,0,.3)">{oh['t']}</span></div>
 <div id="photo" style="position:absolute;left:80px;top:{top}px;width:{W}px;height:{H}px;border-radius:28px;background:url('{u}') center/100% 100%;border:8px solid #fff;box-shadow:0 26px 60px rgba(0,0,0,.45);transform:rotate(-2deg)"></div>
