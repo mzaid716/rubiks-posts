@@ -1,0 +1,61 @@
+{
+ "kind": "open_house",
+ "hero": "/tmp/5797-dana-rogers/ph/003.jpg",
+ "slides": [
+  "/tmp/5797-dana-rogers/ph/002.jpg",
+  "/tmp/5797-dana-rogers/ph/004.jpg",
+  "/tmp/5797-dana-rogers/ph/006.jpg",
+  "/tmp/5797-dana-rogers/ph/007.jpg",
+  "/tmp/5797-dana-rogers/ph/008.jpg",
+  "/tmp/5797-dana-rogers/ph/014.jpg",
+  "/tmp/5797-dana-rogers/ph/011.jpg",
+  "/tmp/5797-dana-rogers/ph/010.jpg",
+  "/tmp/5797-dana-rogers/ph/017.jpg"
+ ],
+ "addr": "5797 Dana Rogers Drive",
+ "city": "Las Vegas, NV 89110",
+ "price": "$350,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,484",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Single story <i>&amp; move-in ready.</i>",
+ "lead": "Open and bright.",
+ "det": "Stainless kitchen, updated flooring and a big backyard patio.",
+ "tags": [
+  "Single story",
+  "Stainless appliances",
+  "Large concrete patio"
+ ],
+ "short_sale": false,
+ "days_on_site": 178,
+ "open_house": {
+  "k": "TOMORROW",
+  "d": "DEC 13",
+  "t": "11 AM \u2013 2:30 PM",
+  "when": "tomorrow"
+ },
+ "frame": {
+  "pos": "38% center",
+  "side": "left",
+  "tt": 330,
+  "tr": 12
+ },
+ "story": true,
+ "layer": true
+}

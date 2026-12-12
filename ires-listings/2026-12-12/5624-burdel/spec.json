@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/5624-burdel/ph/001.jpg",
+ "slides": [
+  "/tmp/5624-burdel/ph/004.jpg",
+  "/tmp/5624-burdel/ph/008.jpg",
+  "/tmp/5624-burdel/ph/014.jpg",
+  "/tmp/5624-burdel/ph/017.jpg",
+  "/tmp/5624-burdel/ph/022.jpg",
+  "/tmp/5624-burdel/ph/025.jpg",
+  "/tmp/5624-burdel/ph/027.jpg",
+  "/tmp/5624-burdel/ph/029.jpg",
+  "/tmp/5624-burdel/ph/031.jpg"
+ ],
+ "addr": "5624 Burdel Street",
+ "city": "Las Vegas, NV 89149",
+ "price": "$569,999",
+ "old_price": null,
+ "tiles": [
+  [
+   "4",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "2,238",
+   "SQ FT"
+  ],
+  [
+   "3-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Paid-off solar <i>&amp; single-story living.</i>",
+ "lead": "Room to spread out.",
+ "det": "Granite kitchen, separate living and family rooms, and a primary suite with a soaking tub.",
+ "tags": [
+  "Paid-off solar",
+  "Gated community",
+  "Soaking tub"
+ ],
+ "short_sale": false,
+ "days_on_site": 8,
+ "frame": {
+  "pos": "100% center",
+  "side": "left",
+  "tr": 20,
+  "seal_top": 330
+ },
+ "story": true,
+ "layer": true
+}
