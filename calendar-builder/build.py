@@ -143,8 +143,10 @@ open_img={}
 def place(k):
     if k in SL:return SL[k]
     im=fetch(k)
-    if im is None:missing.append(k);im=placeholder();cacheable=False
-    else:cacheable=True
+    if im is None:
+        missing.append(k)
+        if '_placeholder' in SL:return SL['_placeholder']  # one shared tile, so missing images do not grow the atlas
+        im=placeholder();k='_placeholder'
     w,h=im.size
     if AT['n']==0:AT['n']=1;AT['shelves']=[]
     a=AT['n']-1;spot=None
@@ -158,11 +160,17 @@ def place(k):
     if a not in open_img:open_img[a]=atlas_img(a)
     open_img[a].paste(im,(x,y));changed.add(f'a/{a}.jpg')
     r=[a,x,y,w,h]
-    if cacheable:SL[k]=r
+    SL[k]=r
     return r
 COV={}
+# state/art.json: first image key -> thumbnail/strip already published on the artifact (cv/, k/, st/), used when
+# Buffer's image host cannot be reached. Keyed by image, so a post whose image changes in Buffer drops it.
+ART=jl(ST+'/art.json',{});kept=0
 for g in items:
-    g['sl']=[place(k) for k in g['img']];COV[g['id']]=g['img'][0]
+    COV[g['id']]=g['img'][0];ar=ART.get(g['img'][0])
+    if ar and not all(k in SL for k in g['img']) and any(fetch(k) is None for k in g['img'][:1]):
+        g.update(ar);kept+=1;continue
+    g['sl']=[place(k) for k in g['img']]
 for a,im in open_img.items():im.save(f'{OUT}/a/{a}.jpg',quality=80,optimize=True)
 json.dump(SL,open(ST+'/slides.json','w'));json.dump(AT,open(ST+'/atlas.json','w'))
 # ---------- month sprites of covers (4:5 crops)
@@ -187,4 +195,4 @@ for f in glob.glob(ROOT+'/web/**/*',recursive=True):
         rel=os.path.relpath(f,ROOT+'/web');dst=f'{OUT}/{rel}';os.makedirs(os.path.dirname(dst),exist_ok=True)
         if fh(dst)!=fh(f):shutil.copy(f,dst);changed.add(rel)
 json.dump(sorted(changed),open(OUT+'/changed.json','w'))
-print('items',len(items),'atlases',AT['n'],'changed',len(changed),'missing images',len(missing))
+print('items',len(items),'atlases',AT['n'],'changed',len(changed),'missing images',len(missing),'kept published art',kept)

@@ -22,3 +22,9 @@ Steps (all in /home/claude):
 6. Commit and push calendar-builder (state/, out/, cache/) with a short message.
 7. Report in one or two lines: posts synced, new posts, moved/removed posts found (see state/history.json
    entries whose "seen" is today), and any missing images. Do not change anything in Buffer.
+
+Notes (2026-12-16):
+- Buffer's image host (buffer-media-uploads.s3.amazonaws.com) may be blocked by the session's network settings. build.py then
+  reuses the art already on the artifact (cv/, k/, st/) through state/art.json, and prints it as "kept published art".
+- The live index.html is newer than web/index.html (Carousels tab, data/carousels.json, cv/, k/, st/ were published from
+  another session). Never publish web/index.html over it; if the tool needs the page, republish the live one unchanged.
