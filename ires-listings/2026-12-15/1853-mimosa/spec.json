@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/1853-mimosa/ph/002.jpg",
+ "slides": [
+  "/tmp/1853-mimosa/ph/001.jpg",
+  "/tmp/1853-mimosa/ph/008.jpg",
+  "/tmp/1853-mimosa/ph/005.jpg",
+  "/tmp/1853-mimosa/ph/014.jpg",
+  "/tmp/1853-mimosa/ph/020.jpg",
+  "/tmp/1853-mimosa/ph/017.jpg",
+  "/tmp/1853-mimosa/ph/015.jpg",
+  "/tmp/1853-mimosa/ph/022.jpg",
+  "/tmp/1853-mimosa/ph/023.jpg"
+ ],
+ "addr": "1853 Mimosa Court",
+ "city": "Henderson, NV 89014",
+ "price": "$265,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "2",
+   "BEDS"
+  ],
+  [
+   "1.5",
+   "BATHS"
+  ],
+  [
+   "924",
+   "SQ FT"
+  ],
+  [
+   "1-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Updated inside <i>&amp; an oversized balcony.</i>",
+ "lead": "Modern and move-in ready.",
+ "det": "Waterfall counters, white shaker cabinets and a custom tiled walk-in shower.",
+ "tags": [
+  "Oversized balcony",
+  "Waterfall counters",
+  "Community pool"
+ ],
+ "short_sale": false,
+ "days_on_site": 3,
+ "frame": {
+  "pos": "32% center",
+  "side": "left",
+  "tr": 6,
+  "seal_top": 385
+ },
+ "story": true,
+ "layer": true
+}
