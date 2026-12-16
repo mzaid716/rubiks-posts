@@ -26,5 +26,6 @@ Steps (all in /home/claude):
 Notes (2026-12-16):
 - Buffer's image host (buffer-media-uploads.s3.amazonaws.com) may be blocked by the session's network settings. build.py then
   reuses the art already on the artifact (cv/, k/, st/) through state/art.json, and prints it as "kept published art".
-- The live index.html is newer than web/index.html (Carousels tab, data/carousels.json, cv/, k/, st/ were published from
-  another session). Never publish web/index.html over it; if the tool needs the page, republish the live one unchanged.
+- web/index.html matches the live page as of 2026-12-16 (headline dates and month lists come from the posts). Other sessions also
+  edit the live page, so if the tool needs the page, republish the live one unchanged. data/carousels.json, cv/, k/ and st/ exist
+  only on the artifact.
