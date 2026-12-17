@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/3249-palmdesert/01.jpg",
+ "slides": [
+  "/tmp/3249-palmdesert/36.jpg",
+  "/tmp/3249-palmdesert/40.jpg",
+  "/tmp/3249-palmdesert/06.jpg",
+  "/tmp/3249-palmdesert/12.jpg",
+  "/tmp/3249-palmdesert/09.jpg",
+  "/tmp/3249-palmdesert/25.jpg",
+  "/tmp/3249-palmdesert/31.jpg",
+  "/tmp/3249-palmdesert/17.jpg",
+  "/tmp/3249-palmdesert/33.jpg"
+ ],
+ "addr": "3249 Palmdesert Way",
+ "city": "Las Vegas, NV 89120",
+ "price": "$615,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "4",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "2,065",
+   "SQ FT"
+  ],
+  [
+   "POOL",
+   "PEBBLE TEC"
+  ]
+ ],
+ "line": "Single story <i>&amp; vaulted ceilings.</i>",
+ "lead": "Major updates done.",
+ "det": "HVAC replaced in 2022, new windows in 2024, stone counters and a covered patio.",
+ "tags": [
+  "Vaulted ceilings",
+  "Gas fireplace",
+  "Covered patio"
+ ],
+ "short_sale": false,
+ "days_on_site": 1,
+ "frame": {
+  "pos": "62%",
+  "side": "right",
+  "tr": 6,
+  "seal_top": 484
+ },
+ "story": true,
+ "layer": true
+}

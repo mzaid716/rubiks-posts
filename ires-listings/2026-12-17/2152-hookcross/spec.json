@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/2152-hookcross/18.jpg",
+ "slides": [
+  "/tmp/2152-hookcross/30.jpg",
+  "/tmp/2152-hookcross/19.jpg",
+  "/tmp/2152-hookcross/39.jpg",
+  "/tmp/2152-hookcross/24.jpg",
+  "/tmp/2152-hookcross/09.jpg",
+  "/tmp/2152-hookcross/22.jpg",
+  "/tmp/2152-hookcross/29.jpg",
+  "/tmp/2152-hookcross/26.jpg",
+  "/tmp/2152-hookcross/12.jpg"
+ ],
+ "addr": "2152 Hookcross Circle",
+ "city": "Henderson, NV 89074",
+ "price": "$480,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2.5",
+   "BATHS"
+  ],
+  [
+   "1,750",
+   "SQ FT"
+  ],
+  [
+   "POOL",
+   "&amp; SPA"
+  ]
+ ],
+ "line": "Paid-off solar <i>&amp; a cul-de-sac lot.</i>",
+ "lead": "Backyard oasis.",
+ "det": "Built-in BBQ, covered patio, a huge kitchen island and a gas fireplace.",
+ "tags": [
+  "Built-in BBQ",
+  "Paid-off solar",
+  "Cul-de-sac"
+ ],
+ "short_sale": false,
+ "days_on_site": 19,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 330
+ },
+ "story": true,
+ "layer": true
+}
