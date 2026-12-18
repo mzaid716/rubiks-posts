@@ -11,3 +11,5 @@
 2026-12-16 | just_listed | 5624 Burdel Street, Las Vegas 89149 | 2838336 | $569,999 | 7:35 PM (approved after the slot); feed + story
 2026-12-17 | just_listed | 3249 Palmdesert Way, Las Vegas 89120 | 2840689 | $615,000 | posted 5:51 PM (Zaid said post now); feed + story
 2026-12-17 | just_listed | 2152 Hookcross Circle, Henderson 89074 | 2836866 | $480,000 | 9:00 PM (Zaid's time); feed + story
+2026-12-18 | just_listed | 1708 Luna Cliff Avenue, North Las Vegas 89032 | 2836755 | $365,000 | posted 2:10 PM (Zaid said post now); feed + story (short sale)
+2026-12-18 | price_drop | 5715 Winter Star Court, Las Vegas 89141 | 2838343 | $717,900 | 5:30 PM; feed + story (was $723,000)
