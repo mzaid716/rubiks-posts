@@ -1,0 +1,55 @@
+{
+ "kind": "just_listed",
+ "hero": "/tmp/1708-luna-cliff/ph/001.jpg",
+ "slides": [
+  "/tmp/1708-luna-cliff/ph/002.jpg",
+  "/tmp/1708-luna-cliff/ph/004.jpg",
+  "/tmp/1708-luna-cliff/ph/006.jpg",
+  "/tmp/1708-luna-cliff/ph/007.jpg",
+  "/tmp/1708-luna-cliff/ph/010.jpg",
+  "/tmp/1708-luna-cliff/ph/012.jpg",
+  "/tmp/1708-luna-cliff/ph/015.jpg",
+  "/tmp/1708-luna-cliff/ph/018.jpg",
+  "/tmp/1708-luna-cliff/ph/028.jpg"
+ ],
+ "addr": "1708 Luna Cliff Avenue",
+ "city": "North Las Vegas, NV 89032",
+ "price": "$365,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,200",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Single story <i>&amp; move-in ready.</i>",
+ "lead": "Upgraded kitchen.",
+ "det": "Wood cabinetry, LVP floors, Whirlpool stainless appliances and a private patio.",
+ "tags": [
+  "Upgraded kitchen",
+  "Walk-in closet",
+  "Private backyard"
+ ],
+ "short_sale": true,
+ "days_on_site": 16,
+ "frame": {
+  "pos": "75% center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 440
+ },
+ "story": true,
+ "layer": false
+}
