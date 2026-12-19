@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "/tmp/1565-dom-river/ph/005.jpg",
+ "slides": [
+  "/tmp/1565-dom-river/ph/003.jpg",
+  "/tmp/1565-dom-river/ph/006.jpg",
+  "/tmp/1565-dom-river/ph/009.jpg",
+  "/tmp/1565-dom-river/ph/013.jpg",
+  "/tmp/1565-dom-river/ph/016.jpg",
+  "/tmp/1565-dom-river/ph/015.jpg",
+  "/tmp/1565-dom-river/ph/022.jpg",
+  "/tmp/1565-dom-river/ph/024.jpg",
+  "/tmp/1565-dom-river/ph/026.jpg"
+ ],
+ "addr": "1565 Dom River Drive",
+ "city": "North Las Vegas, NV 89084",
+ "price": "$310,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2.5",
+   "BATHS"
+  ],
+  [
+   "1,419",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "End unit <i>with an upstairs loft.</i>",
+ "lead": "Open and bright.",
+ "det": "Stainless kitchen with island seating, a tankless water heater and a community pool.",
+ "tags": [
+  "End unit",
+  "Upstairs loft",
+  "Community pool"
+ ],
+ "short_sale": true,
+ "days_on_site": 30,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 440
+ },
+ "story": false,
+ "layer": true
+}

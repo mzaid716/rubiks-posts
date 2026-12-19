@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "/tmp/11150-civita/ph/005.jpg",
+ "slides": [
+  "/tmp/11150-civita/ph/007.jpg",
+  "/tmp/11150-civita/ph/013.jpg",
+  "/tmp/11150-civita/ph/015.jpg",
+  "/tmp/11150-civita/ph/018.jpg",
+  "/tmp/11150-civita/ph/020.jpg",
+  "/tmp/11150-civita/ph/022.jpg",
+  "/tmp/11150-civita/ph/040.jpg",
+  "/tmp/11150-civita/ph/042.jpg",
+  "/tmp/11150-civita/ph/043.jpg"
+ ],
+ "addr": "11150 Civita Street",
+ "city": "Las Vegas, NV 89141",
+ "price": "$475,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,999",
+   "SQ FT"
+  ],
+  [
+   "POOL",
+   "&amp; SPA"
+  ]
+ ],
+ "line": "Single story <i>on a corner lot.</i>",
+ "lead": "Backyard getaway.",
+ "det": "Stacked-stone fireplace, vaulted ceilings, a built-in BBQ and an extra-deep garage.",
+ "tags": [
+  "Pool & spa",
+  "Built-in BBQ",
+  "Stone fireplace"
+ ],
+ "short_sale": true,
+ "days_on_site": 26,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 440
+ },
+ "story": false,
+ "layer": false
+}
