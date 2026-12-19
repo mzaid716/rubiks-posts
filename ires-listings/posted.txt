@@ -13,3 +13,5 @@
 2026-12-17 | just_listed | 2152 Hookcross Circle, Henderson 89074 | 2836866 | $480,000 | 9:00 PM (Zaid's time); feed + story
 2026-12-18 | just_listed | 1708 Luna Cliff Avenue, North Las Vegas 89032 | 2836755 | $365,000 | posted 2:10 PM (Zaid said post now); feed + story (short sale)
 2026-12-18 | price_drop | 5715 Winter Star Court, Las Vegas 89141 | 2838343 | $717,900 | 5:30 PM; feed + story (was $723,000)
+2026-12-19 | featured | 11150 Civita Street, Las Vegas 89141 | 2831279 | $475,000 | 11:30 AM; feed, no story (short sale)
+2026-12-19 | featured | 1565 Dom River Drive, North Las Vegas 89084 | 2835687 | $310,000 | 5:30 PM; feed, no story (short sale)
