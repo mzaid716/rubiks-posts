@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "/tmp/714-kew-gardens/ph/005.jpg",
+ "slides": [
+  "/tmp/714-kew-gardens/ph/003.jpg",
+  "/tmp/714-kew-gardens/ph/009.jpg",
+  "/tmp/714-kew-gardens/ph/015.jpg",
+  "/tmp/714-kew-gardens/ph/017.jpg",
+  "/tmp/714-kew-gardens/ph/018.jpg",
+  "/tmp/714-kew-gardens/ph/021.jpg",
+  "/tmp/714-kew-gardens/ph/024.jpg",
+  "/tmp/714-kew-gardens/ph/026.jpg",
+  "/tmp/714-kew-gardens/ph/034.jpg"
+ ],
+ "addr": "714 Kew Gardens Drive",
+ "city": "Las Vegas, NV 89178",
+ "price": "$725,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "4",
+   "BEDS"
+  ],
+  [
+   "3.5",
+   "BATHS"
+  ],
+  [
+   "3,940",
+   "SQ FT"
+  ],
+  [
+   "3-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Big loft <i>&amp; a downstairs suite.</i>",
+ "lead": "Room everywhere.",
+ "det": "32x16 primary suite with a jetted tub, granite kitchen, gas fireplace and a paver backyard.",
+ "tags": [
+  "Downstairs suite",
+  "Jetted tub",
+  "Mountain views"
+ ],
+ "short_sale": false,
+ "days_on_site": 36,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 440
+ },
+ "story": false,
+ "layer": true
+}

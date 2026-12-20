@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "/tmp/5986-greenery-view/ph/001.jpg",
+ "slides": [
+  "/tmp/5986-greenery-view/ph/004.jpg",
+  "/tmp/5986-greenery-view/ph/008.jpg",
+  "/tmp/5986-greenery-view/ph/012.jpg",
+  "/tmp/5986-greenery-view/ph/016.jpg",
+  "/tmp/5986-greenery-view/ph/020.jpg",
+  "/tmp/5986-greenery-view/ph/022.jpg",
+  "/tmp/5986-greenery-view/ph/025.jpg",
+  "/tmp/5986-greenery-view/ph/030.jpg",
+  "/tmp/5986-greenery-view/ph/028.jpg"
+ ],
+ "addr": "5986 Greenery View Lane",
+ "city": "Las Vegas, NV 89118",
+ "price": "$275,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "2",
+   "BEDS"
+  ],
+  [
+   "1.5",
+   "BATHS"
+  ],
+  [
+   "1,116",
+   "SQ FT"
+  ],
+  [
+   "1-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Gated single-story <i>townhouse.</i>",
+ "lead": "Easy living.",
+ "det": "Gas fireplace, a pantry, and a primary suite with a walk-in closet and its own door to the yard.",
+ "tags": [
+  "Gated community",
+  "Gas fireplace",
+  "Community pool"
+ ],
+ "short_sale": false,
+ "days_on_site": 37,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 440
+ },
+ "story": false,
+ "layer": true
+}
