@@ -1,0 +1,54 @@
+{
+ "kind": "featured",
+ "hero": "01.jpg",
+ "slides": [
+  "03.jpg",
+  "05.jpg",
+  "09.jpg",
+  "14.jpg",
+  "15.jpg",
+  "17.jpg",
+  "21.jpg",
+  "22.jpg",
+  "32.jpg"
+ ],
+ "addr": "4258 Lunar Canyon Avenue",
+ "city": "North Las Vegas, NV 89084",
+ "price": "$279,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,303",
+   "SQ FT"
+  ],
+  [
+   "1-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Granite kitchen <i>&amp; a large island.</i>",
+ "lead": "Open and bright.",
+ "det": "Luxury vinyl floors, stainless appliances, a pantry and upstairs laundry.",
+ "tags": [
+  "Granite island",
+  "Walk-in closet",
+  "Upstairs laundry"
+ ],
+ "short_sale": true,
+ "days_on_site": 40,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "seal_top": 370
+ },
+ "story": false,
+ "layer": false
+}

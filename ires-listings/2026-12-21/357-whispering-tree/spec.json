@@ -1,0 +1,54 @@
+{
+ "kind": "featured",
+ "hero": "01.jpg",
+ "slides": [
+  "06.jpg",
+  "07.jpg",
+  "13.jpg",
+  "25.jpg",
+  "50.jpg",
+  "43.jpg",
+  "41.jpg",
+  "37.jpg",
+  "77.jpg"
+ ],
+ "addr": "357 Whispering Tree Avenue",
+ "city": "Las Vegas, NV 89183",
+ "price": "$1.245M",
+ "old_price": null,
+ "tiles": [
+  [
+   "5",
+   "BEDS"
+  ],
+  [
+   "4.5",
+   "BATHS"
+  ],
+  [
+   "6,050",
+   "SQ FT"
+  ],
+  [
+   "4-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Two primary suites <i>&amp; 3 fireplaces.</i>",
+ "lead": "Gated estate.",
+ "det": "Granite island kitchen, a loft with its own balcony and an oversized backyard.",
+ "tags": [
+  "Two primary suites",
+  "Loft with balcony",
+  "Gated community"
+ ],
+ "short_sale": false,
+ "days_on_site": 45,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "seal_top": 370
+ },
+ "story": false,
+ "layer": true
+}
