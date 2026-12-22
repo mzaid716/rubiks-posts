@@ -1,0 +1,54 @@
+{
+ "kind": "just_listed",
+ "hero": "02.jpg",
+ "slides": [
+  "05.jpg",
+  "08.jpg",
+  "12.jpg",
+  "13.jpg",
+  "17.jpg",
+  "15.jpg",
+  "18.jpg",
+  "23.jpg",
+  "26.jpg"
+ ],
+ "addr": "4004 Evening Breeze Court",
+ "city": "Las Vegas, NV 89107",
+ "price": "$225,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "2",
+   "BEDS"
+  ],
+  [
+   "1.5",
+   "BATHS"
+  ],
+  [
+   "988",
+   "SQ FT"
+  ],
+  [
+   "1-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Pergola patio <i>&amp; a private yard.</i>",
+ "lead": "Two-story townhome.",
+ "det": "Primary walk-in closet with built-in drawers, plus a covered carport and community pool.",
+ "tags": [
+  "Pergola patio",
+  "Walk-in closet",
+  "Community pool"
+ ],
+ "short_sale": false,
+ "days_on_site": 0,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "seal_top": 370
+ },
+ "story": true,
+ "layer": true
+}

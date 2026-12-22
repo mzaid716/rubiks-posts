@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "01.jpg",
+ "slides": [
+  "04.jpg",
+  "07.jpg",
+  "14.jpg",
+  "11.jpg",
+  "19.jpg",
+  "24.jpg",
+  "26.jpg",
+  "34.jpg",
+  "38.jpg"
+ ],
+ "addr": "7020 English Mist Circle",
+ "city": "Las Vegas, NV 89128",
+ "price": "$374,900",
+ "old_price": null,
+ "tiles": [
+  [
+   "2",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,408",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Two primary suites <i>&amp; a loft.</i>",
+ "lead": "Remodeled kitchen.",
+ "det": "Quartz counters, a gas range, vaulted ceilings and a park right behind the home.",
+ "tags": [
+  "Two primary suites",
+  "Quartz kitchen",
+  "Park behind home"
+ ],
+ "short_sale": false,
+ "days_on_site": 42,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 8,
+  "seal_top": 380
+ },
+ "story": false,
+ "layer": true
+}
