@@ -1,0 +1,19 @@
+{
+ "kind": "featured",
+ "hero": "06.jpg",
+ "slides": ["02.jpg","07.jpg","09.jpg","12.jpg","15.jpg","13.jpg","16.jpg","32.jpg","29.jpg"],
+ "addr": "9649 Oliver Hills Avenue",
+ "city": "Las Vegas, NV 89143",
+ "price": "$385,000",
+ "old_price": null,
+ "tiles": [["2","BEDS"],["2.5","BATHS"],["1,830","SQ FT"],["2-Car","GARAGE"]],
+ "line": "Two primary suites <i>&amp; walk-in closets.</i>",
+ "lead": "Like-new townhome.",
+ "det": "Open main level, wood-look floors, stainless appliances and a gas range in the kitchen.",
+ "tags": ["Two primary suites","Gas range","Tankless water heater"],
+ "short_sale": false,
+ "days_on_site": 49,
+ "frame": {"pos": "center", "side": "right", "tr": 20, "seal_top": 380},
+ "story": false,
+ "layer": true
+}
