@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "04.jpg",
+ "slides": [
+  "08.jpg",
+  "12.jpg",
+  "23.jpg",
+  "15.jpg",
+  "19.jpg",
+  "26.jpg",
+  "32.jpg",
+  "36.jpg",
+  "42.jpg"
+ ],
+ "addr": "9036 Cross Stitch Court",
+ "city": "Las Vegas, NV 89149",
+ "price": "$395,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2.5",
+   "BATHS"
+  ],
+  [
+   "1,698",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Big upstairs loft <i>&amp; fresh paint.</i>",
+ "lead": "Two-story home.",
+ "det": "Granite kitchen with new stainless appliances, a dual-sink primary bath and a turf backyard with paver patio.",
+ "tags": [
+  "Upstairs loft",
+  "Granite kitchen",
+  "Paver patio"
+ ],
+ "short_sale": false,
+ "days_on_site": 56,
+ "frame": {
+  "pos": "right center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 380
+ },
+ "story": false,
+ "layer": true
+}
