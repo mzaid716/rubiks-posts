@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "01.jpg",
+ "slides": [
+  "07.jpg",
+  "14.jpg",
+  "17.jpg",
+  "25.jpg",
+  "28.jpg",
+  "31.jpg",
+  "38.jpg",
+  "44.jpg",
+  "49.jpg"
+ ],
+ "addr": "10809 Clarion Lane",
+ "city": "Las Vegas, NV 89134",
+ "price": "$649,999",
+ "old_price": null,
+ "tiles": [
+  [
+   "2",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,743",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Big island kitchen <i>&amp; pergola lounge.</i>",
+ "lead": "Sun City Summerlin.",
+ "det": "Gated front courtyard, oversized tile, a spa-inspired primary bath and a tiered backyard with turf.",
+ "tags": [
+  "Pergola lounge",
+  "Gated courtyard",
+  "Walk-in shower"
+ ],
+ "short_sale": false,
+ "days_on_site": 58,
+ "frame": {
+  "pos": "right center",
+  "side": "right",
+  "tr": 20,
+  "seal_top": 380
+ },
+ "story": false,
+ "layer": true
+}
