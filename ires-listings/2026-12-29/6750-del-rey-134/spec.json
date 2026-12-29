@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "01.jpg",
+ "slides": [
+  "02.jpg",
+  "03.jpg",
+  "08.jpg",
+  "13.jpg",
+  "15.jpg",
+  "18.jpg",
+  "20.jpg",
+  "23.jpg",
+  "25.jpg"
+ ],
+ "addr": "6750 Del Rey Avenue 134",
+ "city": "Las Vegas, NV 89146",
+ "price": "$190,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "2",
+   "BEDS"
+  ],
+  [
+   "1.5",
+   "BATHS"
+  ],
+  [
+   "1,164",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Private yard <i>&amp; laundry room.</i>",
+ "lead": "Move-in ready condo.",
+ "det": "New flooring throughout, a wine fridge and a half bath downstairs, near shopping and dining.",
+ "tags": [
+  "Attached 2-car garage",
+  "Upstairs laundry room",
+  "Private yard"
+ ],
+ "short_sale": false,
+ "days_on_site": 53,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 14,
+  "seal_top": 455
+ },
+ "story": false,
+ "layer": true
+}
