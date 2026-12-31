@@ -1,0 +1,61 @@
+{
+ "kind": "open_house",
+ "hero": "001.jpg",
+ "slides": [
+  "003.jpg",
+  "008.jpg",
+  "006.jpg",
+  "013.jpg",
+  "035.jpg",
+  "038.jpg",
+  "029.jpg",
+  "076.jpg",
+  "070.jpg"
+ ],
+ "addr": "8821 Greensboro Lane",
+ "city": "Las Vegas, NV 89134",
+ "price": "$2.8M",
+ "old_price": null,
+ "tiles": [
+  [
+   "5",
+   "BEDS"
+  ],
+  [
+   "5",
+   "BATHS"
+  ],
+  [
+   "6,352",
+   "SQ FT"
+  ],
+  [
+   "POOL",
+   "& SPA"
+  ]
+ ],
+ "line": "Guard-gated <i>Tournament Hills.</i>",
+ "lead": "Custom Summerlin estate.",
+ "det": "Commercial-grade chef's kitchen, three fireplaces and a primary suite with a private balcony.",
+ "tags": [
+  "Chef's kitchen",
+  "Private balcony",
+  "4-car garage"
+ ],
+ "short_sale": false,
+ "days_on_site": 27,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 26,
+  "tt": 330
+ },
+ "story": true,
+ "layer": true,
+ "open_house": {
+  "k": "TOMORROW",
+  "d": "JAN 1\u20132",
+  "t": "10 AM \u2013 2 PM",
+  "when": "tomorrow"
+ }
+}
