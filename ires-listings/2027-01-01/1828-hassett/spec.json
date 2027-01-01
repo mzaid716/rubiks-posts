@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "01.jpg",
+ "slides": [
+  "04.jpg",
+  "08.jpg",
+  "11.jpg",
+  "14.jpg",
+  "22.jpg",
+  "19.jpg",
+  "18.jpg",
+  "26.jpg",
+  "30.jpg"
+ ],
+ "addr": "1828 Hassett Avenue",
+ "city": "Las Vegas, NV 89104",
+ "price": "$415,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "1.5",
+   "BATHS"
+  ],
+  [
+   "1,576",
+   "SQ FT"
+  ],
+  [
+   "Private",
+   "POOL"
+  ]
+ ],
+ "line": "Vaulted wood ceiling <i>&amp; two fireplaces.</i>",
+ "lead": "Mid-century charm.",
+ "det": "Brand new kitchen appliances, a sunken family room and a primary suite with French doors.",
+ "tags": [
+  "Large in-ground pool",
+  "Vaulted wood ceiling",
+  "Primary suite fireplace"
+ ],
+ "short_sale": false,
+ "days_on_site": 66,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 12,
+  "seal_top": 246
+ },
+ "story": false,
+ "layer": true
+}
