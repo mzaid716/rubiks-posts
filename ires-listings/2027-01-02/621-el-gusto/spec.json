@@ -1,0 +1,55 @@
+{
+ "kind": "featured",
+ "hero": "01.jpg",
+ "slides": [
+  "02.jpg",
+  "10.jpg",
+  "15.jpg",
+  "21.jpg",
+  "24.jpg",
+  "20.jpg",
+  "18.jpg",
+  "25.jpg",
+  "27.jpg"
+ ],
+ "addr": "621 El Gusto Avenue",
+ "city": "North Las Vegas, NV 89081",
+ "price": "$350,000",
+ "old_price": null,
+ "tiles": [
+  [
+   "3",
+   "BEDS"
+  ],
+  [
+   "2",
+   "BATHS"
+  ],
+  [
+   "1,415",
+   "SQ FT"
+  ],
+  [
+   "2-Car",
+   "GARAGE"
+  ]
+ ],
+ "line": "Granite island <i>&amp; covered patio.</i>",
+ "lead": "Single story, open plan.",
+ "det": "Wood-look floors, a flex rec room with backyard access and a primary suite with dual sinks.",
+ "tags": [
+  "Granite island",
+  "Flex rec room",
+  "Covered patio"
+ ],
+ "short_sale": true,
+ "days_on_site": 86,
+ "frame": {
+  "pos": "center",
+  "side": "right",
+  "tr": 14,
+  "seal_top": 472
+ },
+ "story": false,
+ "layer": true
+}
